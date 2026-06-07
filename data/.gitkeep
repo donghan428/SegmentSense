@@ -1,0 +1,4 @@
+# 数据目录
+# - database.db: SQLite 数据库
+# - screenshots/: 峰值截图
+# - test_calibration.mp4: 测试视频

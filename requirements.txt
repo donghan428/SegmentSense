@@ -1,0 +1,18 @@
+# SegmentSense - 扭矩扳手校验自动识别记录系统
+# 安装方式: pip install -r requirements.txt
+
+# 核心
+opencv-python>=4.8.0
+numpy>=1.24.0
+
+# GUI
+PyQt5>=5.15.0
+
+# 二维码
+pyzbar>=0.1.9
+
+# 配置
+pyyaml>=6.0
+
+# 测试
+pytest>=7.0

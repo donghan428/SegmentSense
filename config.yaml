@@ -1,0 +1,65 @@
+audio:
+  enabled: true
+  rate: 0
+  volume: 80
+calibration:
+  fail_threshold: 2
+  test_count: 5
+  tolerance_relax_count: 1
+frame_source:
+  camera:
+    device_id: 0
+    fps: 30
+    height: 480
+    manual_exposure: -5
+    width: 640
+  type: camera
+  video_loop: true
+  video_path: data/test_calibration.mp4
+ocr:
+  antiflicker_frames: 4
+  binary_threshold: 0
+  format_regex: ^\d+\.?\d*$
+  method: dual
+  red_hsv_lower1:
+  - 0
+  - 50
+  - 50
+  red_hsv_lower2:
+  - 170
+  - 50
+  - 50
+  red_hsv_upper1:
+  - 10
+  - 255
+  - 255
+  red_hsv_upper2:
+  - 180
+  - 255
+  - 255
+  segment_threshold: 0.3
+peak_detection:
+  decline_confirm_frames: 2
+  decline_ratio: 0.98
+  fast_decline_threshold: 5.0
+  history_size: 15
+  lock_cooldown: 1.0
+  min_valid_torque: 5.0
+  noise_threshold: 0.2
+  rise_frames: 3
+  timeout: 20
+roi:
+  auto_retry_interval: 2.0
+  display_overlay: true
+  manual_rect:
+  - 354
+  - 157
+  - 179
+  - 183
+  mode: manual
+save:
+  database_path: data/database.db
+  log_dir: logs
+  log_level: DEBUG
+  screenshot_dir: data/screenshots
+  screenshots: true
