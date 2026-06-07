@@ -611,25 +611,30 @@ class MainWindow(QMainWindow):
         self._calibrating = True
 
     def _on_scan_qr(self):
-        """打开 QR 码扫描对话框"""
-        # 暂停预览线程释放摄像头
+        """打开 QR 码扫描对话框，解析三字段并自动填入面板"""
         self._stop_preview()
         try:
             cam_cfg = self.config.get("frame_source", "camera", default={})
             device_id = cam_cfg.get("device_id", 0)
             dialog = QrScanDialog(device_id=device_id, parent=self)
-            if dialog.exec_() == QDialog.Accepted and dialog.result:
-                # 只填充扳手 ID，保留标准值和公差
-                self._panel.wrench_id_input.setText(dialog.result)
-                self._status_bar.showMessage(f"扫码成功: {dialog.result}", 5000)
-                self._log.info("扫码填入扳手 ID: %s", dialog.result)
+            if dialog.exec_() == QDialog.Accepted and dialog.wrench_id:
+                # 自动填入三个字段
+                self._panel.wrench_id_input.setText(dialog.wrench_id)
+                if dialog.standard_value > 0:
+                    self._panel.standard_value_input.setText(f"{dialog.standard_value:.1f}")
+                if dialog.tolerance > 0:
+                    self._panel.tolerance_input.setText(f"{dialog.tolerance:.1f}")
+                self._status_bar.showMessage(
+                    f"扫码成功: {dialog.wrench_id} | {dialog.standard_value} N·m | {dialog.tolerance}%",
+                    5000)
+                self._log.info("扫码填入: id=%s std=%.1f tol=%.1f",
+                               dialog.wrench_id, dialog.standard_value, dialog.tolerance)
             else:
                 self._status_bar.showMessage("扫码已取消", 3000)
         except Exception as e:
             self._log.error("扫码异常: %s", e)
             QMessageBox.warning(self, "扫码失败", f"无法启动扫码:\n{e}")
         finally:
-            # 恢复预览
             self._init_frame_source()
             self._start_preview()
 

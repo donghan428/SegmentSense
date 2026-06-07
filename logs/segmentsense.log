@@ -2128,3 +2128,86 @@ sqlite3.IntegrityError: FOREIGN KEY constraint failed
 2026-06-07 16:54:53,933 [Dummy-10] INFO SegmentSense.CaptureWorker(main_window.py:65): 采集线程结束
 2026-06-07 16:54:53,982 [Dummy-11] INFO SegmentSense.ProcessingWorker(main_window.py:154): 处理线程结束
 2026-06-07 16:54:53,987 [MainThread] INFO SegmentSense.MainWindow(main_window.py:896): 程序关闭
+2026-06-07 17:05:21,745 [MainThread] INFO SegmentSense.Database(database.py:30): 数据库已初始化: data/database.db
+2026-06-07 17:05:21,745 [MainThread] WARNING SegmentSense.AudioFeedback(audio_feedback.py:53): TTS 不可用，语音播报已禁用
+2026-06-07 17:05:22,433 [MainThread] INFO SegmentSense.MainWindow(main_window.py:228): SegmentSense V3 初始化完成
+2026-06-07 17:05:22,433 [Dummy-1] INFO SegmentSense.PreviewCaptureWorker(main_window.py:87): 预览采集线程启动
+2026-06-07 17:05:22,497 [MainThread] INFO SegmentSense(main.py:102): SegmentSense GUI 启动完成
+2026-06-07 17:05:22,497 [Dummy-1] INFO SegmentSense.CameraSource(camera_source.py:118): 打开摄像头 dev=0, target=640x480
+2026-06-07 17:05:23,593 [Dummy-1] INFO SegmentSense.CameraSource(camera_source.py:192): ✓ 摄像头: dev=0 MSMF 640x480 @30fps
+2026-06-07 17:06:44,836 [MainThread] INFO SegmentSense.Database(database.py:30): 数据库已初始化: data/database.db
+2026-06-07 17:06:44,836 [MainThread] WARNING SegmentSense.AudioFeedback(audio_feedback.py:53): TTS 不可用，语音播报已禁用
+2026-06-07 17:06:45,561 [MainThread] INFO SegmentSense.MainWindow(main_window.py:228): SegmentSense V3 初始化完成
+2026-06-07 17:06:45,561 [Dummy-1] INFO SegmentSense.PreviewCaptureWorker(main_window.py:87): 预览采集线程启动
+2026-06-07 17:06:45,627 [MainThread] INFO SegmentSense(main.py:102): SegmentSense GUI 启动完成
+2026-06-07 17:06:45,627 [Dummy-1] INFO SegmentSense.CameraSource(camera_source.py:118): 打开摄像头 dev=0, target=640x480
+2026-06-07 17:06:46,628 [Dummy-1] INFO SegmentSense.CameraSource(camera_source.py:192): ✓ 摄像头: dev=0 MSMF 640x480 @30fps
+2026-06-07 17:06:51,192 [Dummy-1] INFO SegmentSense.PreviewCaptureWorker(main_window.py:104): 预览采集线程结束
+2026-06-07 17:06:51,197 [Dummy-2] INFO SegmentSense.QrScanThread(qr_scanner.py:94): 扫码线程启动
+2026-06-07 17:06:57,583 [MainThread] INFO SegmentSense.QrScanDialog(qr_scanner.py:311): QR 码原始文本: 扳手ID：54876466484546846
+扭力标准值：100
+扭力范围值：97~103
+2026-06-07 17:06:57,586 [MainThread] INFO SegmentSense.QrScanDialog(qr_scanner.py:326): QR 解析成功: 扳手ID：54876466484546846
+扭力标准值：100
+扭力范围值：97~103 | 0.0 N·m | 0.0%
+2026-06-07 17:07:23,291 [Dummy-2] INFO SegmentSense.QrScanThread(qr_scanner.py:138): 扫码线程结束
+2026-06-07 17:07:23,299 [MainThread] INFO SegmentSense.MainWindow(main_window.py:630): 扫码填入: id=扳手ID：54876466484546846
+扭力标准值：100
+扭力范围值：97~103 std=0.0 tol=0.0
+2026-06-07 17:07:23,301 [Dummy-3] INFO SegmentSense.PreviewCaptureWorker(main_window.py:87): 预览采集线程启动
+2026-06-07 17:07:23,301 [Dummy-3] INFO SegmentSense.CameraSource(camera_source.py:118): 打开摄像头 dev=0, target=640x480
+2026-06-07 17:07:23,930 [Dummy-3] INFO SegmentSense.CameraSource(camera_source.py:192): ✓ 摄像头: dev=0 MSMF 640x480 @30fps
+2026-06-07 17:07:27,448 [Dummy-3] INFO SegmentSense.PreviewCaptureWorker(main_window.py:104): 预览采集线程结束
+2026-06-07 17:07:27,451 [Dummy-4] INFO SegmentSense.QrScanThread(qr_scanner.py:94): 扫码线程启动
+2026-06-07 17:07:30,048 [MainThread] INFO SegmentSense.QrScanDialog(qr_scanner.py:311): QR 码原始文本: 扳手ID：54876466484546846
+扭力标准值：100
+扭力范围值：97~103
+2026-06-07 17:07:30,049 [MainThread] INFO SegmentSense.QrScanDialog(qr_scanner.py:326): QR 解析成功: 扳手ID：54876466484546846
+扭力标准值：100
+扭力范围值：97~103 | 0.0 N·m | 0.0%
+2026-06-07 17:08:02,148 [Dummy-4] INFO SegmentSense.QrScanThread(qr_scanner.py:138): 扫码线程结束
+2026-06-07 17:08:02,155 [MainThread] INFO SegmentSense.MainWindow(main_window.py:630): 扫码填入: id=扳手ID：54876466484546846
+扭力标准值：100
+扭力范围值：97~103 std=0.0 tol=0.0
+2026-06-07 17:08:02,158 [Dummy-5] INFO SegmentSense.PreviewCaptureWorker(main_window.py:87): 预览采集线程启动
+2026-06-07 17:08:02,158 [Dummy-5] INFO SegmentSense.CameraSource(camera_source.py:118): 打开摄像头 dev=0, target=640x480
+2026-06-07 17:08:02,848 [Dummy-5] INFO SegmentSense.CameraSource(camera_source.py:192): ✓ 摄像头: dev=0 MSMF 640x480 @30fps
+2026-06-07 17:09:59,795 [Dummy-5] INFO SegmentSense.PreviewCaptureWorker(main_window.py:104): 预览采集线程结束
+2026-06-07 17:09:59,797 [Dummy-6] INFO SegmentSense.QrScanThread(qr_scanner.py:94): 扫码线程启动
+2026-06-07 17:10:02,620 [MainThread] INFO SegmentSense.QrScanDialog(qr_scanner.py:311): QR 码原始文本: 扳手ID：54875613shshdh
+扭力标准值:100
+公差:3%
+2026-06-07 17:10:02,621 [MainThread] INFO SegmentSense.QrScanDialog(qr_scanner.py:326): QR 解析成功: 扳手ID：54875613shshdh
+扭力标准值:100
+公差:3% | 0.0 N·m | 0.0%
+2026-06-07 17:10:07,199 [Dummy-6] INFO SegmentSense.QrScanThread(qr_scanner.py:138): 扫码线程结束
+2026-06-07 17:10:07,207 [MainThread] INFO SegmentSense.MainWindow(main_window.py:630): 扫码填入: id=扳手ID：54875613shshdh
+扭力标准值:100
+公差:3% std=0.0 tol=0.0
+2026-06-07 17:10:07,209 [Dummy-7] INFO SegmentSense.PreviewCaptureWorker(main_window.py:87): 预览采集线程启动
+2026-06-07 17:10:07,211 [Dummy-7] INFO SegmentSense.CameraSource(camera_source.py:118): 打开摄像头 dev=0, target=640x480
+2026-06-07 17:10:07,839 [Dummy-7] INFO SegmentSense.CameraSource(camera_source.py:192): ✓ 摄像头: dev=0 MSMF 640x480 @30fps
+2026-06-07 17:10:22,289 [Dummy-7] INFO SegmentSense.PreviewCaptureWorker(main_window.py:104): 预览采集线程结束
+2026-06-07 17:10:22,292 [MainThread] INFO SegmentSense.MainWindow(main_window.py:901): 程序关闭
+2026-06-07 17:12:40,677 [MainThread] INFO SegmentSense.Database(database.py:30): 数据库已初始化: data/database.db
+2026-06-07 17:12:40,678 [MainThread] WARNING SegmentSense.AudioFeedback(audio_feedback.py:53): TTS 不可用，语音播报已禁用
+2026-06-07 17:12:41,341 [MainThread] INFO SegmentSense.MainWindow(main_window.py:228): SegmentSense V3 初始化完成
+2026-06-07 17:12:41,341 [Dummy-1] INFO SegmentSense.PreviewCaptureWorker(main_window.py:87): 预览采集线程启动
+2026-06-07 17:12:41,402 [MainThread] INFO SegmentSense(main.py:102): SegmentSense GUI 启动完成
+2026-06-07 17:12:41,402 [Dummy-1] INFO SegmentSense.CameraSource(camera_source.py:118): 打开摄像头 dev=0, target=640x480
+2026-06-07 17:12:42,462 [Dummy-1] INFO SegmentSense.CameraSource(camera_source.py:192): ✓ 摄像头: dev=0 MSMF 640x480 @30fps
+2026-06-07 17:12:43,669 [Dummy-1] INFO SegmentSense.PreviewCaptureWorker(main_window.py:104): 预览采集线程结束
+2026-06-07 17:12:43,675 [Dummy-2] INFO SegmentSense.QrScanThread(qr_scanner.py:94): 扫码线程启动
+2026-06-07 17:12:44,411 [MainThread] INFO SegmentSense.QrScanDialog(qr_scanner.py:311): QR 码原始文本: {"id":"W-001","std":100,"tol":5}
+2026-06-07 17:12:44,412 [MainThread] INFO SegmentSense.QrScanDialog(qr_scanner.py:326): QR 解析成功: W-001 | 100.0 N·m | 5.0%
+2026-06-07 17:12:53,734 [Dummy-2] INFO SegmentSense.QrScanThread(qr_scanner.py:138): 扫码线程结束
+2026-06-07 17:12:53,743 [MainThread] INFO SegmentSense.MainWindow(main_window.py:630): 扫码填入: id=W-001 std=100.0 tol=5.0
+2026-06-07 17:12:53,745 [Dummy-3] INFO SegmentSense.PreviewCaptureWorker(main_window.py:87): 预览采集线程启动
+2026-06-07 17:12:53,745 [Dummy-3] INFO SegmentSense.CameraSource(camera_source.py:118): 打开摄像头 dev=0, target=640x480
+2026-06-07 17:12:54,375 [Dummy-3] INFO SegmentSense.CameraSource(camera_source.py:192): ✓ 摄像头: dev=0 MSMF 640x480 @30fps
+2026-06-07 17:14:01,539 [Dummy-3] INFO SegmentSense.PreviewCaptureWorker(main_window.py:104): 预览采集线程结束
+2026-06-07 17:14:01,541 [Dummy-4] INFO SegmentSense.PreviewCaptureWorker(main_window.py:87): 预览采集线程启动
+2026-06-07 17:14:01,541 [Dummy-4] INFO SegmentSense.CameraSource(camera_source.py:118): 打开摄像头 dev=0, target=640x480
+2026-06-07 17:14:02,186 [Dummy-4] INFO SegmentSense.CameraSource(camera_source.py:192): ✓ 摄像头: dev=0 MSMF 640x480 @30fps
+2026-06-07 17:17:05,105 [Dummy-4] INFO SegmentSense.PreviewCaptureWorker(main_window.py:104): 预览采集线程结束
+2026-06-07 17:17:05,111 [MainThread] INFO SegmentSense.MainWindow(main_window.py:901): 程序关闭
