@@ -165,8 +165,19 @@ class QrScanThread(QThread):
         return None
 
     def stop(self):
+        """停止线程（非阻塞 — 仅设标志位，不等待）"""
         self.running = False
-        self.wait(2000)
+
+    def wait_for_stop(self, timeout_ms: int = 500):
+        """等待线程结束（最多 timeout_ms 毫秒）
+        
+        Returns:
+            True 表示线程已停止, False 表示超时
+        """
+        if self.isRunning():
+            self.running = False
+            return self.wait(timeout_ms)
+        return True
 
 
 # ============================================================
@@ -331,17 +342,20 @@ class QrScanDialog(QDialog):
     # ---- 生命周期 ----
 
     def reject(self):
-        self._stop()
+        self._stop_thread()
         super().reject()
 
     def accept(self):
-        self._stop()
+        self._stop_thread()
         super().accept()
 
-    def _stop(self):
+    def _stop_thread(self):
+        """安全停止扫描线程（非阻塞体验, 最多等待 300ms）"""
         if self._scan_thread:
             self._scan_thread.stop()
+            self._scan_thread.wait_for_stop(300)
             self._scan_thread = None
+            self._log.debug("扫描线程已停止")
 
     # ---- 公共接口 ----
 

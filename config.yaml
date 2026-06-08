@@ -52,11 +52,11 @@ roi:
   auto_retry_interval: 2.0
   display_overlay: true
   manual_rect:
-  - 354
-  - 157
-  - 179
-  - 183
-  mode: manual
+  - 168
+  - 82
+  - 465
+  - 235
+  mode: auto
 save:
   database_path: data/database.db
   log_dir: logs

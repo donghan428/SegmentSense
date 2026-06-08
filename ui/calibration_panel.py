@@ -271,6 +271,7 @@ class CalibrationPanel(QWidget):
     scan_qr = pyqtSignal()
     save_to_wrench_db = pyqtSignal(str, float, float)
     search_wrench = pyqtSignal(str)
+    next_step = pyqtSignal()  # V4: 用户点击"继续"
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -464,11 +465,17 @@ class CalibrationPanel(QWidget):
         self.start_btn = QPushButton("▶  开始校验")
         self.start_btn.setStyleSheet(BTN1)
         self.start_btn.setMinimumHeight(42)
+        self.start_btn.setEnabled(False)  # 等待 ROI 检测完成后激活
 
         self.retest_btn = QPushButton("↺  重测")
         self.retest_btn.setEnabled(False)
         self.retest_btn.setStyleSheet(BTN2)
         self.retest_btn.setMinimumHeight(42)
+
+        self.next_btn = QPushButton("▶  继续下一次")
+        self.next_btn.setStyleSheet(BTN1)
+        self.next_btn.setMinimumHeight(42)
+        self.next_btn.setVisible(False)  # 默认隐藏
 
         self.screenshot_cb = QCheckBox("截图")
         self.screenshot_cb.setChecked(True)
@@ -476,11 +483,11 @@ class CalibrationPanel(QWidget):
 
         row.addWidget(self.start_btn)
         row.addWidget(self.retest_btn)
+        row.addWidget(self.next_btn)
         row.addStretch()
         row.addWidget(self.screenshot_cb)
-
         self.start_btn.clicked.connect(self._on_start)
-        self.retest_btn.clicked.connect(self.retest_current.emit)
+        self.next_btn.clicked.connect(self._on_next_step)
         self.scan_btn.clicked.connect(self.scan_qr.emit)
         self.save_wrench_btn.clicked.connect(self._on_save_wrench)
         self.standard_value_input.textChanged.connect(self._update_range)
@@ -557,6 +564,9 @@ class CalibrationPanel(QWidget):
     def _on_start(self):
         self.start_calibration.emit()
 
+    def _on_next_step(self):
+        self.next_step.emit()
+
     def _on_save_wrench(self):
         wid = self.wrench_id_input.text().strip()
         try:
@@ -618,11 +628,21 @@ class CalibrationPanel(QWidget):
     def reset_result(self):
         self.result_card.reset()
 
+    def set_start_ready(self, ready: bool):
+        """V4: 控制「继续下一次」按钮的显示"""
+        self.next_btn.setVisible(ready)
+        self.start_btn.setVisible(not ready)
+        if ready:
+            self._st.setText("请继续")
+            self._st.setStyleSheet("color: #4caf50; font-size: 11px; font-weight: bold;")
+
     def set_state(self, state):
         if state == "idle":
             self.start_btn.setText("▶  开始校验")
             self.start_btn.setEnabled(True)
             self.retest_btn.setEnabled(False)
+            self.next_btn.setVisible(False)
+            self.start_btn.setVisible(True)
             self._sd.set_color("#8b949e")
             self._st.setText("就绪")
             self._st.setStyleSheet("color: #8b949e; font-size: 11px;")
@@ -631,6 +651,8 @@ class CalibrationPanel(QWidget):
             self.start_btn.setText("■  采集中...")
             self.start_btn.setEnabled(False)
             self.retest_btn.setEnabled(False)
+            self.next_btn.setVisible(False)
+            self.start_btn.setVisible(True)
             self._sd.set_color("#f5a623")
             self._st.setText("采集中")
             self._st.setStyleSheet("color: #f5a623; font-size: 11px; font-weight: bold;")
@@ -639,6 +661,8 @@ class CalibrationPanel(QWidget):
             self.start_btn.setText("▶  开始校验")
             self.start_btn.setEnabled(True)
             self.retest_btn.setEnabled(True)
+            self.next_btn.setVisible(False)
+            self.start_btn.setVisible(True)
             self._sd.set_color("#4caf50")
             self._st.setText("完成")
             self._st.setStyleSheet("color: #4caf50; font-size: 11px; font-weight: bold;")

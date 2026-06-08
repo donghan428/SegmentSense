@@ -57,10 +57,17 @@ class PreviewWidget(QWidget):
         # 在原图上叠加标注
         display = frame.copy()
 
-        # ROI 框
+        # ROI 框 — 绿色，带"ROI"标签
         if self._roi is not None:
             x, y, w, h = self._roi
-            cv2.rectangle(display, (x, y), (x + w, y + h), (255, 0, 0), 2)
+            cv2.rectangle(display, (x, y), (x + w, y + h), (0, 255, 0), 2)
+            # 绘制半透明填充
+            overlay = display.copy()
+            cv2.rectangle(overlay, (x, y), (x + w, y + h), (0, 255, 0), -1)
+            cv2.addWeighted(overlay, 0.06, display, 0.94, 0, display)
+            # ROI 标签
+            cv2.putText(display, "ROI", (x + 4, y + 16),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 1, cv2.LINE_AA)
 
         # 扭矩值
         if self._torque_text:
