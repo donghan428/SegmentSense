@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# IDE / Editor
+.vscode/
+.idea/
+.arts/
+.codeartsdoer/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Runtime files
+*.log
+logs/
+debug_output/
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/screenshots/
+
+# Config override (user-specific)
+config.local.yaml
+
+# Debug images
+debug_*.png
+template_*.png
