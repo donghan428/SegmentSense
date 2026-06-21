@@ -14,7 +14,7 @@ from PyQt5.QtWidgets import (
 from config.config_manager import ConfigManager
 from frame_source import VideoFileSource, CameraSource
 from processing import ImagePipeline
-from peak_detection import PeakDetector
+from peak_detection import PeakDetector, DetectorState
 from data import Database, WrenchDB, CalibrationDB, ScreenshotManager
 from audio import AudioFeedback
 from utils.logger import setup_logging, get_logger
@@ -110,7 +110,7 @@ class PreviewCaptureWorker(QThread):
 # 处理线程 (V2 — 使用新 Pipeline API)
 # ============================================================
 class ProcessingWorker(QThread):
-    """处理线程 — 调用新 pipeline.process_frame() 返回 (result, event)"""
+    """处理线程 — 使用 pipeline 识别 + PeakDetector 峰值检测"""
 
     frame_ready = pyqtSignal(object)       # 显示帧
     torque_update = pyqtSignal(float)      # 实时扭矩
@@ -126,6 +126,14 @@ class ProcessingWorker(QThread):
         self.running = False
         self._log = get_logger("ProcessingWorker")
 
+        self.peak_detector = PeakDetector(config)
+        self._reset_requested = False
+        self._prev_state = None
+
+    def reset_peak(self):
+        """线程安全地请求重置峰值检测（主线程调用）"""
+        self._reset_requested = True
+
     def run(self):
         self.running = True
         self._log.info("处理线程 V2 启动")
@@ -133,13 +141,19 @@ class ProcessingWorker(QThread):
 
         while self.running:
             try:
-                frame, ts = self.queue.get(timeout=0.05)  # 减少超时时间
+                frame, ts = self.queue.get(timeout=0.05)
             except Empty:
                 continue
 
             try:
-                # 调用新 pipeline API: 返回 (RecognitionResult, peak_event)
-                result, event = self.pipeline.process_frame(frame, ts)
+                # 处理重置请求
+                if self._reset_requested:
+                    self.peak_detector.reset()
+                    self._reset_requested = False
+                    self._prev_state = None
+
+                # 调用 pipeline API: 返回 RecognitionResult
+                result = self.pipeline.process_frame(frame, ts)
 
                 # 显示帧 (每 5 帧一次，减少UI更新频率)
                 fc += 1
@@ -150,17 +164,17 @@ class ProcessingWorker(QThread):
                 if result.torque is not None:
                     self.torque_update.emit(result.torque)
 
-                # 处理峰值事件
-                if event:
-                    etype = event["type"]
-                    ev = event["value"]
-                    ets = event["timestamp"]
+                # 使用 PeakDetector 进行峰值检测
+                detection = self.peak_detector.feed(result.torque, ts)
 
-                    if etype == "rising":
-                        self.peak_rising.emit(ev)
-                    elif etype == "peak_locked":
-                        self._log.info("🔥 峰值采集: %.1f N·m", ev)
-                        self.peak_locked.emit(ev, ets)
+                if detection.locked:
+                    self._log.info("峰值锁定: %.1f N·m", detection.peak)
+                    self.peak_locked.emit(detection.peak, detection.timestamp)
+                elif (detection.state == DetectorState.RISING
+                      and self._prev_state != DetectorState.RISING):
+                    self.peak_rising.emit(detection.peak)
+
+                self._prev_state = detection.state
 
             except Exception as e:
                 self._log.exception("处理异常: %s", e)
@@ -272,7 +286,7 @@ class MainWindow(QMainWindow):
                 p = cfg.get("frame_source", "video_path", default="")
                 self._frame_info.setText(f"🎞 {Path(p).name if p else '未选择'}")
 
-        # 初始化 ROI（仅在 manual 模式下从配置加载）
+        # 从配置加载 ROI（manual 模式下直接锁定）
         if cfg.get("roi", "mode", default="auto") == "manual":
             roi = cfg.get("roi", "manual_rect", default=None)
             if roi and len(roi) == 4:
@@ -514,18 +528,15 @@ class MainWindow(QMainWindow):
         self._test_round = 0
         self._peaks = []
 
-        # 保存当前 ROI 并固定（在校验过程中不再改变）
+        # 获取当前 ROI 并锁定（校准过程中不再改变）
         current_roi = self.pipeline.get_roi()
         if current_roi is None and hasattr(self, '_last_preview_frame'):
-            # 尝试从最后一帧重新检测 ROI
             current_roi = self.pipeline.roi_finder.find(self._last_preview_frame)
         if current_roi is None:
             QMessageBox.warning(self, "提示", "ROI 未设置，请先设置 ROI 区域（手动框选或自动检测）")
             return
         
-        # 完全重置 pipeline（会清除 ROI 状态）
         self.pipeline.reset_all()
-        # 恢复并固定 ROI（校准过程中不再改变）
         self.pipeline.set_roi(current_roi)
         self._panel.reset_peaks()
         self._panel.set_state("idle")
@@ -558,7 +569,8 @@ class MainWindow(QMainWindow):
         self._log.info("继续第 %d 次测试", self._current_seq + 1)
 
         # 仅重置峰值检测，视频流保持运行
-        self.pipeline.reset_peak()
+        if self.processing_thread:
+            self.processing_thread.reset_peak()
         self.pipeline.reset_anti_flicker()
 
         if self._current_seq < 5:
@@ -628,41 +640,30 @@ class MainWindow(QMainWindow):
     # 信号处理
     # ============================================================
     def _on_frame(self, frame):
-        """接收一帧（预览或校验时）并更新预览控件"""
+        """接收一帧并更新预览控件 — ROI 定位一次后锁定, 不跟踪"""
         self._last_preview_frame = frame
-        # 预览模式下自动检测 ROI（仅自动模式）
-        roi_mode = self.config.get("roi", "mode", default="auto")
-        if roi_mode == "auto":
-            if not self._calibrating and not self._roi_ready:
-                self._roi_detect_counter += 1
-                # 每 10 帧检测一次，减少 CPU 占用
-                if self._roi_detect_counter % 10 == 0:
-                    roi = self.pipeline.roi_finder.find(frame)
-                    if roi:
-                        self._roi_ready = True
-                        self.pipeline.set_roi(roi)
-                        self._preview.set_roi(roi)
-                        self._panel.start_btn.setEnabled(True)
-                        self._panel.start_btn.setStyleSheet("""
-                            QPushButton {
-                                background: qlineargradient(x1:0,y1:0,x2:1,y2:0,
-                                    stop:0 #f5a623, stop:1 #ff8c00);
-                                color: #000; font-weight: bold;
-                                border: none; border-radius: 6px;
-                                padding: 10px 24px; font-size: 14px;
-                            }
-                            QPushButton:hover { background: #ffb84d; }
-                        """)
-                        self._update_status("ROI 已定位")
-                        self._log.info("ROI auto-detected: %s", roi)
-            elif not self._calibrating and self._roi_ready:
-                # 每隔 30 帧微调跟踪 ROI（仅自动模式）
-                self._roi_detect_counter += 1
-                if self._roi_detect_counter % 30 == 0:
-                    roi = self.pipeline.roi_finder.find(frame)
-                    if roi:
-                        self.pipeline.set_roi(roi)
-                        self._preview.set_roi(roi)
+        # 预览模式下自动检测 ROI（仅 auto 模式, 找到一次即锁定）
+        if (not self._calibrating and not self._roi_ready
+                and self.config.get("roi", "mode", default="auto") == "auto"):
+            self._roi_detect_counter += 1
+            if self._roi_detect_counter % 10 == 0:
+                roi = self.pipeline.auto_find_roi(frame)
+                if roi:
+                    self._roi_ready = True
+                    self._preview.set_roi(roi)
+                    self._panel.start_btn.setEnabled(True)
+                    self._panel.start_btn.setStyleSheet("""
+                        QPushButton {
+                            background: qlineargradient(x1:0,y1:0,x2:1,y2:0,
+                                stop:0 #f5a623, stop:1 #ff8c00);
+                            color: #000; font-weight: bold;
+                            border: none; border-radius: 6px;
+                            padding: 10px 24px; font-size: 14px;
+                        }
+                        QPushButton:hover { background: #ffb84d; }
+                    """)
+                    self._update_status("ROI 已定位")
+                    self._log.info("ROI 已定位并锁定: %s", roi)
 
         self._preview.update_frame(frame)
 
@@ -675,10 +676,10 @@ class MainWindow(QMainWindow):
         self._update_status(f"采集中... {value:.1f}")
 
     def _on_peak_locked(self, peak_value, timestamp):
-        """🔥 峰值采集 - 弹窗提示，视频流保持运行"""
+        """峰值采集 - 非阻塞弹窗提示，视频流保持运行"""
         self._log.info("峰值采集: %.1f N·m", peak_value)
         
-        seq = self._current_seq + 1  # 1-based 显示
+        seq = self._current_seq + 1
 
         # 判定
         lo = self._current_standard * (1 - self._current_tolerance / 100)
@@ -701,27 +702,31 @@ class MainWindow(QMainWindow):
                 session_id=self._session_id, seq=seq,
                 peak_value=peak_value, result=result_text)
 
+        # 截图
+        if hasattr(self, '_last_preview_frame'):
+            self.screenshot_mgr.save(
+                self._current_wrench_id, seq, self._last_preview_frame)
+
         # 更新状态
         self._current_seq = seq
         self._panel.set_state("idle")
 
         if self._current_seq < 5:
             self._panel.set_start_ready(True)
-            self._update_status(f"第{seq}次完成 - {result_text}，点击「开始」继续下一次采集")
+            self._update_status(f"第{seq}次完成 - {result_text}")
             
-            # 弹出提示窗口（不阻塞视频流处理）
+            # 非阻塞提示窗口
             color = "✅" if passed else "❌"
             msg = QMessageBox(self)
             msg.setWindowTitle("校验提示")
             msg.setText(
                 f"{color} 第 {seq} 次校验: {result_text}\n"
                 f"峰值: {peak_value:.1f} N·m\n\n"
-                f"摄像头画面保持实时播放\n"
-                f"点击「确定」后，点击「开始」按钮继续下一次采集")
+                f"点击「确定」后继续")
             msg.setIcon(QMessageBox.Information)
-            msg.exec_()
+            msg.setAttribute(Qt.WA_DeleteOnClose)
+            msg.show()
         else:
-            # 所有5次完成
             self._finish_all_tests()
 
     def _on_worker_error(self, msg):
@@ -741,7 +746,6 @@ class MainWindow(QMainWindow):
         self._calibrating = False
         self._stop_workers()
         self._panel.set_state("done")
-        # 清除固定 ROI，恢复自动检测
         self.pipeline.clear_fixed_roi()
 
         fail = sum(1 for p in self._peaks if not p["passed"])
@@ -781,7 +785,8 @@ class MainWindow(QMainWindow):
         self._peaks = []
         self.pipeline.reset_all()
         self._panel.reset_peaks()
-        self.pipeline.reset_peak()
+        if self.processing_thread:
+            self.processing_thread.reset_peak()
         self._session_id = self.calibration_db.create_session(
             wrench_id=self._current_wrench_id,
             operator_id=self._panel.get_operator_id(),
@@ -799,12 +804,13 @@ class MainWindow(QMainWindow):
             self._peaks.pop()
         if self._current_seq > 0:
             self._current_seq -= 1
-        # 保存当前 ROI
         current_roi = self.pipeline.get_roi()
         self.pipeline.reset_all()
         if current_roi:
             self.pipeline.set_roi(current_roi)
         self._panel.reset_peaks()
+        if self.processing_thread:
+            self.processing_thread.reset_peak()
         self._kick_off_test()
 
     def _on_scan_qr(self):
@@ -848,11 +854,12 @@ class MainWindow(QMainWindow):
         self._status_bar.showMessage("在预览画面上拖拽鼠标框选数码管区域，松开即完成", 8000)
 
     def _auto_roi(self):
-        """自动检测 ROI - 从预览帧中检测并设置，保持自动跟踪模式"""
-        roi = self.pipeline.roi_finder.find(self._last_preview_frame) if hasattr(self, '_last_preview_frame') and self._last_preview_frame is not None else None
+        """自动检测 ROI — 基于红色掩膜定位并锁定"""
+        if not hasattr(self, '_last_preview_frame') or self._last_preview_frame is None:
+            QMessageBox.warning(self, "失败", "无预览画面，请先打开摄像头或视频")
+            return
+        roi = self.pipeline.auto_find_roi(self._last_preview_frame)
         if roi:
-            # 设置 ROI 但不切换到手动模式（保持 auto 模式以继续跟踪）
-            self.pipeline.roi_finder.set_roi(roi)
             self._preview.set_roi(roi)
             self.config.set(list(roi), "roi", "manual_rect")
             self.config.set("auto", "roi", "mode")
@@ -865,14 +872,20 @@ class MainWindow(QMainWindow):
 
     def _force_roi(self):
         """强制重新检测 ROI"""
-        self.pipeline.roi_finder.reset()
-        QMessageBox.information(self, "ROI 重置", "ROI 检测器已重置，下次启动时自动重新检测")
+        self.pipeline.clear_fixed_roi()
+        self._roi_ready = False
+        self._roi_detect_counter = 0
+        self._panel.start_btn.setEnabled(False)
+        self._panel.start_btn.setStyleSheet("""
+            QPushButton { background: #2d3a4a; color: #5a6a7a;
+                font-size: 13px; padding: 9px 20px; border: none; border-radius: 5px; }
+        """)
+        QMessageBox.information(self, "ROI 重置", "ROI 已清除，将自动重新检测")
 
     def _on_roi(self, roi):
         self._preview.set_roi_mode(False)
-        # 用户手动框选 → 固定 ROI，不再自动跟踪
-        self.pipeline.roi_finder.set_roi_fixed(roi)
-        self.pipeline.set_roi(roi)  # 同时设置为 pipeline 的固定 ROI
+        # 用户手动框选 → 直接锁定 ROI
+        self.pipeline.set_roi(roi)
         self._preview.set_roi(roi)
         self.config.set(list(roi), "roi", "manual_rect")
         self.config.set("manual", "roi", "mode")

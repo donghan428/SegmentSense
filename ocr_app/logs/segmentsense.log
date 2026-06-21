@@ -5737,3 +5737,1375 @@
 2026-06-08 21:05:13,229 [MainThread] DEBUG SegmentSense.MainWindow(main.py:521): 识别值: 83.0
 2026-06-08 21:05:13,432 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 83 = 83.0 (置信度: 1.00)
 2026-06-08 21:05:13,432 [MainThread] DEBUG SegmentSense.MainWindow(main.py:521): 识别值: 83.0
+2026-06-08 21:15:22,737 [MainThread] INFO SegmentSense.DigitClassifier(main.py:79): 数字 0 加载完成, 生成 9 个样本
+2026-06-08 21:15:22,738 [MainThread] INFO SegmentSense.DigitClassifier(main.py:79): 数字 1 加载完成, 生成 9 个样本
+2026-06-08 21:15:22,739 [MainThread] INFO SegmentSense.DigitClassifier(main.py:79): 数字 2 加载完成, 生成 9 个样本
+2026-06-08 21:15:22,739 [MainThread] INFO SegmentSense.DigitClassifier(main.py:79): 数字 3 加载完成, 生成 9 个样本
+2026-06-08 21:15:22,740 [MainThread] INFO SegmentSense.DigitClassifier(main.py:79): 数字 4 加载完成, 生成 9 个样本
+2026-06-08 21:15:22,740 [MainThread] INFO SegmentSense.DigitClassifier(main.py:79): 数字 5 加载完成, 生成 9 个样本
+2026-06-08 21:15:22,741 [MainThread] INFO SegmentSense.DigitClassifier(main.py:79): 数字 6 加载完成, 生成 9 个样本
+2026-06-08 21:15:22,741 [MainThread] INFO SegmentSense.DigitClassifier(main.py:79): 数字 7 加载完成, 生成 9 个样本
+2026-06-08 21:15:22,742 [MainThread] INFO SegmentSense.DigitClassifier(main.py:79): 数字 8 加载完成, 生成 9 个样本
+2026-06-08 21:15:22,743 [MainThread] INFO SegmentSense.DigitClassifier(main.py:79): 数字 9 加载完成, 生成 9 个样本
+2026-06-08 21:15:22,743 [MainThread] INFO SegmentSense.DigitClassifier(main.py:92): KNN 训练完成: 90 个样本
+2026-06-08 21:15:23,218 [MainThread] INFO SegmentSense.CameraSource(camera_source.py:118): 打开摄像头 dev=0, target=640x480
+2026-06-08 21:15:24,456 [MainThread] INFO SegmentSense.CameraSource(camera_source.py:192): ✓ 摄像头: dev=0 MSMF 640x480 @30fps
+2026-06-08 21:15:24,457 [MainThread] INFO SegmentSense.MainWindow(main.py:544): 摄像头已打开
+2026-06-08 21:15:24,687 [MainThread] INFO SegmentSense.ROIFinder(main.py:373): ROI: (194,64,446,315), 候选数: 8
+2026-06-08 21:15:24,691 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 005 = 5.0 (置信度: 1.00)
+2026-06-08 21:15:24,691 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5.0
+2026-06-08 21:15:24,871 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 1246 = 1246.0 (置信度: 1.00)
+2026-06-08 21:15:24,871 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 1246.0
+2026-06-08 21:15:25,074 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 2346 = 2346.0 (置信度: 1.00)
+2026-06-08 21:15:25,075 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 2346.0
+2026-06-08 21:15:25,274 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 246 = 246.0 (置信度: 1.00)
+2026-06-08 21:15:25,275 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 246.0
+2026-06-08 21:15:25,480 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0202 = 202.0 (置信度: 1.00)
+2026-06-08 21:15:25,480 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 202.0
+2026-06-08 21:15:25,688 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0966 = 966.0 (置信度: 1.00)
+2026-06-08 21:15:25,688 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 966.0
+2026-06-08 21:15:25,890 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0551552 = 551552.0 (置信度: 1.00)
+2026-06-08 21:15:25,891 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 551552.0
+2026-06-08 21:15:26,091 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 655562 = 655562.0 (置信度: 1.00)
+2026-06-08 21:15:26,092 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 655562.0
+2026-06-08 21:15:26,905 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 016 = 16.0 (置信度: 1.00)
+2026-06-08 21:15:26,906 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 16.0
+2026-06-08 21:15:27,108 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 00 = 0.0 (置信度: 1.00)
+2026-06-08 21:15:27,109 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 0.0
+2026-06-08 21:15:27,312 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 560 = 560.0 (置信度: 1.00)
+2026-06-08 21:15:27,312 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 560.0
+2026-06-08 21:15:27,517 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 56 = 56.0 (置信度: 1.00)
+2026-06-08 21:15:27,518 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 56.0
+2026-06-08 21:15:27,917 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 74 = 74.0 (置信度: 1.00)
+2026-06-08 21:15:27,918 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 74.0
+2026-06-08 21:15:28,121 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 641 = 641.0 (置信度: 1.00)
+2026-06-08 21:15:28,122 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 641.0
+2026-06-08 21:15:28,323 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 48 = 48.0 (置信度: 1.00)
+2026-06-08 21:15:28,323 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 48.0
+2026-06-08 21:15:28,937 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 12 = 12.0 (置信度: 1.00)
+2026-06-08 21:15:28,938 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 12.0
+2026-06-08 21:15:29,134 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 106 = 106.0 (置信度: 1.00)
+2026-06-08 21:15:29,136 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 106.0
+2026-06-08 21:15:29,349 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 62 = 62.0 (置信度: 1.00)
+2026-06-08 21:15:29,350 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 62.0
+2026-06-08 21:15:29,554 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 65 = 65.0 (置信度: 1.00)
+2026-06-08 21:15:29,555 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 65.0
+2026-06-08 21:15:29,743 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 62 = 62.0 (置信度: 1.00)
+2026-06-08 21:15:29,745 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 62.0
+2026-06-08 21:15:29,949 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 032 = 32.0 (置信度: 1.00)
+2026-06-08 21:15:29,950 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 32.0
+2026-06-08 21:15:30,152 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 035 = 35.0 (置信度: 1.00)
+2026-06-08 21:15:30,152 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 35.0
+2026-06-08 21:15:30,353 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 023 = 23.0 (置信度: 1.00)
+2026-06-08 21:15:30,354 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 23.0
+2026-06-08 21:15:30,559 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 02 = 2.0 (置信度: 1.00)
+2026-06-08 21:15:30,559 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 2.0
+2026-06-08 21:15:30,761 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 02 = 2.0 (置信度: 1.00)
+2026-06-08 21:15:30,762 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 2.0
+2026-06-08 21:15:30,964 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 66 = 66.0 (置信度: 1.00)
+2026-06-08 21:15:30,965 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 66.0
+2026-06-08 21:15:31,168 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:15:31,169 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:15:31,371 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 65 = 65.0 (置信度: 1.00)
+2026-06-08 21:15:31,372 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 65.0
+2026-06-08 21:15:31,571 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 02 = 2.0 (置信度: 1.00)
+2026-06-08 21:15:31,571 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 2.0
+2026-06-08 21:15:31,774 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:15:31,775 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:15:31,978 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 198 = 198.0 (置信度: 1.00)
+2026-06-08 21:15:31,979 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 198.0
+2026-06-08 21:15:32,181 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 98 = 98.0 (置信度: 1.00)
+2026-06-08 21:15:32,181 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 98.0
+2026-06-08 21:15:32,398 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 198 = 198.0 (置信度: 1.00)
+2026-06-08 21:15:32,399 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 198.0
+2026-06-08 21:15:32,603 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 146 = 146.0 (置信度: 1.00)
+2026-06-08 21:15:32,603 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 146.0
+2026-06-08 21:15:32,805 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 146 = 146.0 (置信度: 1.00)
+2026-06-08 21:15:32,805 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 146.0
+2026-06-08 21:15:33,007 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 146 = 146.0 (置信度: 1.00)
+2026-06-08 21:15:33,007 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 146.0
+2026-06-08 21:15:33,211 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 106 = 106.0 (置信度: 1.00)
+2026-06-08 21:15:33,232 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 106.0
+2026-06-08 21:15:33,400 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 106 = 106.0 (置信度: 1.00)
+2026-06-08 21:15:33,400 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 106.0
+2026-06-08 21:15:33,604 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 126 = 126.0 (置信度: 1.00)
+2026-06-08 21:15:33,605 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 126.0
+2026-06-08 21:15:33,807 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 106 = 106.0 (置信度: 1.00)
+2026-06-08 21:15:33,808 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 106.0
+2026-06-08 21:15:34,010 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 106 = 106.0 (置信度: 1.00)
+2026-06-08 21:15:34,010 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 106.0
+2026-06-08 21:15:34,217 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 106 = 106.0 (置信度: 1.00)
+2026-06-08 21:15:34,217 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 106.0
+2026-06-08 21:15:34,418 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 146 = 146.0 (置信度: 1.00)
+2026-06-08 21:15:34,419 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 146.0
+2026-06-08 21:15:34,622 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 46 = 46.0 (置信度: 1.00)
+2026-06-08 21:15:34,623 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 46.0
+2026-06-08 21:15:34,824 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 606 = 606.0 (置信度: 1.00)
+2026-06-08 21:15:34,825 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 606.0
+2026-06-08 21:15:35,030 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 05 = 5.0 (置信度: 1.00)
+2026-06-08 21:15:35,031 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5.0
+2026-06-08 21:15:35,236 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 052 = 52.0 (置信度: 1.00)
+2026-06-08 21:15:35,237 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 52.0
+2026-06-08 21:15:35,437 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 91152 = 91152.0 (置信度: 1.00)
+2026-06-08 21:15:35,438 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 91152.0
+2026-06-08 21:15:35,642 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 555125 = 555125.0 (置信度: 1.00)
+2026-06-08 21:15:35,643 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 555125.0
+2026-06-08 21:15:35,846 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 552 = 552.0 (置信度: 1.00)
+2026-06-08 21:15:35,847 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 552.0
+2026-06-08 21:15:36,049 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55926 = 55926.0 (置信度: 1.00)
+2026-06-08 21:15:36,050 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55926.0
+2026-06-08 21:15:36,253 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 95291516 = 95291516.0 (置信度: 1.00)
+2026-06-08 21:15:36,254 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 95291516.0
+2026-06-08 21:15:36,457 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0553152 = 553152.0 (置信度: 1.00)
+2026-06-08 21:15:36,458 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 553152.0
+2026-06-08 21:15:37,064 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0251255 = 251255.0 (置信度: 1.00)
+2026-06-08 21:15:37,065 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 251255.0
+2026-06-08 21:15:37,264 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 112 = 112.0 (置信度: 1.00)
+2026-06-08 21:15:37,265 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 112.0
+2026-06-08 21:15:37,468 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 16553 = 16553.0 (置信度: 1.00)
+2026-06-08 21:15:37,468 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 16553.0
+2026-06-08 21:15:37,874 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 50 = 50.0 (置信度: 1.00)
+2026-06-08 21:15:37,875 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 50.0
+2026-06-08 21:15:38,081 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 42318 = 42318.0 (置信度: 1.00)
+2026-06-08 21:15:38,082 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 42318.0
+2026-06-08 21:15:38,276 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 209324 = 209324.0 (置信度: 1.00)
+2026-06-08 21:15:38,277 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 209324.0
+2026-06-08 21:15:38,482 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 35253118 = 35253118.0 (置信度: 1.00)
+2026-06-08 21:15:38,483 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 35253118.0
+2026-06-08 21:15:38,685 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 3293110 = 3293110.0 (置信度: 1.00)
+2026-06-08 21:15:38,686 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 3293110.0
+2026-06-08 21:15:38,889 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5969355 = 5969355.0 (置信度: 1.00)
+2026-06-08 21:15:38,890 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5969355.0
+2026-06-08 21:15:39,094 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 159355 = 159355.0 (置信度: 1.00)
+2026-06-08 21:15:39,094 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 159355.0
+2026-06-08 21:15:39,297 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 119355 = 119355.0 (置信度: 1.00)
+2026-06-08 21:15:39,298 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 119355.0
+2026-06-08 21:15:39,499 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 169385 = 169385.0 (置信度: 1.00)
+2026-06-08 21:15:39,499 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 169385.0
+2026-06-08 21:15:39,704 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 09381 = 9381.0 (置信度: 1.00)
+2026-06-08 21:15:39,704 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9381.0
+2026-06-08 21:15:39,911 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 091112 = 91112.0 (置信度: 1.00)
+2026-06-08 21:15:39,912 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 91112.0
+2026-06-08 21:15:40,114 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 091112 = 91112.0 (置信度: 1.00)
+2026-06-08 21:15:40,114 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 91112.0
+2026-06-08 21:15:40,316 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 091132 = 91132.0 (置信度: 1.00)
+2026-06-08 21:15:40,317 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 91132.0
+2026-06-08 21:15:40,521 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0911112 = 911112.0 (置信度: 1.00)
+2026-06-08 21:15:40,521 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 911112.0
+2026-06-08 21:15:40,725 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 091155 = 91155.0 (置信度: 1.00)
+2026-06-08 21:15:40,727 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 91155.0
+2026-06-08 21:15:40,914 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 091164 = 91164.0 (置信度: 1.00)
+2026-06-08 21:15:40,915 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 91164.0
+2026-06-08 21:15:41,120 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 09471 = 9471.0 (置信度: 1.00)
+2026-06-08 21:15:41,121 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9471.0
+2026-06-08 21:15:41,337 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 09481 = 9481.0 (置信度: 1.00)
+2026-06-08 21:15:41,338 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9481.0
+2026-06-08 21:15:41,537 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 09491 = 9491.0 (置信度: 1.00)
+2026-06-08 21:15:41,538 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9491.0
+2026-06-08 21:15:41,741 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0956 = 956.0 (置信度: 1.00)
+2026-06-08 21:15:41,742 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 956.0
+2026-06-08 21:15:41,946 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0959 = 959.0 (置信度: 1.00)
+2026-06-08 21:15:41,947 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 959.0
+2026-06-08 21:15:42,136 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0955 = 955.0 (置信度: 1.00)
+2026-06-08 21:15:42,137 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 955.0
+2026-06-08 21:15:42,352 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0953 = 953.0 (置信度: 1.00)
+2026-06-08 21:15:42,353 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 953.0
+2026-06-08 21:15:42,556 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 09508 = 9508.0 (置信度: 1.00)
+2026-06-08 21:15:42,557 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9508.0
+2026-06-08 21:15:42,744 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0953 = 953.0 (置信度: 1.00)
+2026-06-08 21:15:42,767 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 953.0
+2026-06-08 21:15:42,950 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0952 = 952.0 (置信度: 1.00)
+2026-06-08 21:15:42,951 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 952.0
+2026-06-08 21:15:43,154 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0954 = 954.0 (置信度: 1.00)
+2026-06-08 21:15:43,155 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 954.0
+2026-06-08 21:15:43,359 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0959 = 959.0 (置信度: 1.00)
+2026-06-08 21:15:43,360 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 959.0
+2026-06-08 21:15:43,566 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 8953 = 8953.0 (置信度: 1.00)
+2026-06-08 21:15:43,567 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 8953.0
+2026-06-08 21:15:43,762 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0968 = 968.0 (置信度: 1.00)
+2026-06-08 21:15:43,763 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 968.0
+2026-06-08 21:15:43,967 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 096 = 96.0 (置信度: 1.00)
+2026-06-08 21:15:43,968 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 96.0
+2026-06-08 21:15:44,173 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 50962 = 50962.0 (置信度: 1.00)
+2026-06-08 21:15:44,174 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 50962.0
+2026-06-08 21:15:44,375 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9096 = 9096.0 (置信度: 1.00)
+2026-06-08 21:15:44,376 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9096.0
+2026-06-08 21:15:44,577 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 10961 = 10961.0 (置信度: 1.00)
+2026-06-08 21:15:44,578 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 10961.0
+2026-06-08 21:15:44,778 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 30965 = 30965.0 (置信度: 1.00)
+2026-06-08 21:15:44,779 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 30965.0
+2026-06-08 21:15:44,986 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0966 = 966.0 (置信度: 1.00)
+2026-06-08 21:15:44,987 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 966.0
+2026-06-08 21:15:45,183 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9096 = 9096.0 (置信度: 1.00)
+2026-06-08 21:15:45,184 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9096.0
+2026-06-08 21:15:45,388 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0096 = 96.0 (置信度: 1.00)
+2026-06-08 21:15:45,388 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 96.0
+2026-06-08 21:15:45,590 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 8095 = 8095.0 (置信度: 1.00)
+2026-06-08 21:15:45,591 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 8095.0
+2026-06-08 21:15:45,791 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 809 = 809.0 (置信度: 1.00)
+2026-06-08 21:15:45,792 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 809.0
+2026-06-08 21:15:45,996 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 809 = 809.0 (置信度: 1.00)
+2026-06-08 21:15:45,996 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 809.0
+2026-06-08 21:15:46,204 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 009 = 9.0 (置信度: 1.00)
+2026-06-08 21:15:46,205 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9.0
+2026-06-08 21:15:46,406 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 3091 = 3091.0 (置信度: 1.00)
+2026-06-08 21:15:46,406 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 3091.0
+2026-06-08 21:15:46,607 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90911 = 90911.0 (置信度: 1.00)
+2026-06-08 21:15:46,607 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90911.0
+2026-06-08 21:15:46,808 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 70975 = 70975.0 (置信度: 1.00)
+2026-06-08 21:15:46,809 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 70975.0
+2026-06-08 21:15:47,013 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0972 = 972.0 (置信度: 1.00)
+2026-06-08 21:15:47,014 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 972.0
+2026-06-08 21:15:47,216 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0974 = 974.0 (置信度: 1.00)
+2026-06-08 21:15:47,217 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 974.0
+2026-06-08 21:15:47,420 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0974 = 974.0 (置信度: 1.00)
+2026-06-08 21:15:47,421 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 974.0
+2026-06-08 21:15:47,619 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0974 = 974.0 (置信度: 1.00)
+2026-06-08 21:15:47,619 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 974.0
+2026-06-08 21:15:47,824 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 09801 = 9801.0 (置信度: 1.00)
+2026-06-08 21:15:47,825 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9801.0
+2026-06-08 21:15:48,024 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 09812 = 9812.0 (置信度: 1.00)
+2026-06-08 21:15:48,025 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9812.0
+2026-06-08 21:15:48,228 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 09822 = 9822.0 (置信度: 1.00)
+2026-06-08 21:15:48,229 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9822.0
+2026-06-08 21:15:48,430 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 09831 = 9831.0 (置信度: 1.00)
+2026-06-08 21:15:48,431 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9831.0
+2026-06-08 21:15:48,633 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 09891 = 9891.0 (置信度: 1.00)
+2026-06-08 21:15:48,634 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9891.0
+2026-06-08 21:15:48,839 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 09851 = 9851.0 (置信度: 1.00)
+2026-06-08 21:15:48,841 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9851.0
+2026-06-08 21:15:49,043 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 09861 = 9861.0 (置信度: 1.00)
+2026-06-08 21:15:49,044 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9861.0
+2026-06-08 21:15:49,247 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 09871 = 9871.0 (置信度: 1.00)
+2026-06-08 21:15:49,248 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9871.0
+2026-06-08 21:15:49,452 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 309891 = 309891.0 (置信度: 1.00)
+2026-06-08 21:15:49,452 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 309891.0
+2026-06-08 21:15:49,657 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 09891 = 9891.0 (置信度: 1.00)
+2026-06-08 21:15:49,657 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9891.0
+2026-06-08 21:15:49,863 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 09901 = 9901.0 (置信度: 1.00)
+2026-06-08 21:15:49,864 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9901.0
+2026-06-08 21:15:50,067 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 09921 = 9921.0 (置信度: 1.00)
+2026-06-08 21:15:50,067 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9921.0
+2026-06-08 21:15:50,269 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 209921 = 209921.0 (置信度: 1.00)
+2026-06-08 21:15:50,270 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 209921.0
+2026-06-08 21:15:50,472 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 909931 = 909931.0 (置信度: 1.00)
+2026-06-08 21:15:50,473 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 909931.0
+2026-06-08 21:15:50,677 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 209951 = 209951.0 (置信度: 1.00)
+2026-06-08 21:15:50,677 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 209951.0
+2026-06-08 21:15:50,878 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 909951 = 909951.0 (置信度: 1.00)
+2026-06-08 21:15:50,879 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 909951.0
+2026-06-08 21:15:51,084 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 109961 = 109961.0 (置信度: 1.00)
+2026-06-08 21:15:51,085 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 109961.0
+2026-06-08 21:15:51,284 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 909981 = 909981.0 (置信度: 1.00)
+2026-06-08 21:15:51,284 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 909981.0
+2026-06-08 21:15:51,489 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 909981 = 909981.0 (置信度: 1.00)
+2026-06-08 21:15:51,490 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 909981.0
+2026-06-08 21:15:51,698 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90994 = 90994.0 (置信度: 1.00)
+2026-06-08 21:15:51,699 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90994.0
+2026-06-08 21:15:51,895 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 62005 = 62005.0 (置信度: 1.00)
+2026-06-08 21:15:51,896 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 62005.0
+2026-06-08 21:15:52,100 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 42005 = 42005.0 (置信度: 1.00)
+2026-06-08 21:15:52,101 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 42005.0
+2026-06-08 21:15:52,303 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 42005 = 42005.0 (置信度: 1.00)
+2026-06-08 21:15:52,307 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 42005.0
+2026-06-08 21:15:52,507 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 32005 = 32005.0 (置信度: 1.00)
+2026-06-08 21:15:52,508 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 32005.0
+2026-06-08 21:15:52,709 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 42004 = 42004.0 (置信度: 1.00)
+2026-06-08 21:15:52,710 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 42004.0
+2026-06-08 21:15:52,913 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 2004 = 2004.0 (置信度: 1.00)
+2026-06-08 21:15:52,913 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 2004.0
+2026-06-08 21:15:53,117 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 2004 = 2004.0 (置信度: 1.00)
+2026-06-08 21:15:53,117 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 2004.0
+2026-06-08 21:15:53,317 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 12004 = 12004.0 (置信度: 1.00)
+2026-06-08 21:15:53,318 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 12004.0
+2026-06-08 21:15:53,521 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 72004 = 72004.0 (置信度: 1.00)
+2026-06-08 21:15:53,522 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 72004.0
+2026-06-08 21:15:53,712 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 18014 = 18014.0 (置信度: 1.00)
+2026-06-08 21:15:53,712 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 18014.0
+2026-06-08 21:15:53,918 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 92011 = 92011.0 (置信度: 1.00)
+2026-06-08 21:15:53,919 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 92011.0
+2026-06-08 21:15:54,124 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 7201552 = 7201552.0 (置信度: 1.00)
+2026-06-08 21:15:54,125 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 7201552.0
+2026-06-08 21:15:54,327 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 42014 = 42014.0 (置信度: 1.00)
+2026-06-08 21:15:54,328 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 42014.0
+2026-06-08 21:15:54,529 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 020202 = 20202.0 (置信度: 1.00)
+2026-06-08 21:15:54,530 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 20202.0
+2026-06-08 21:15:54,734 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 72014 = 72014.0 (置信度: 1.00)
+2026-06-08 21:15:54,734 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 72014.0
+2026-06-08 21:15:54,939 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 72015 = 72015.0 (置信度: 1.00)
+2026-06-08 21:15:54,940 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 72015.0
+2026-06-08 21:15:55,143 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 72014 = 72014.0 (置信度: 1.00)
+2026-06-08 21:15:55,144 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 72014.0
+2026-06-08 21:15:55,345 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 72014 = 72014.0 (置信度: 1.00)
+2026-06-08 21:15:55,345 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 72014.0
+2026-06-08 21:15:55,550 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 82024 = 82024.0 (置信度: 1.00)
+2026-06-08 21:15:55,551 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 82024.0
+2026-06-08 21:15:55,751 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 92024 = 92024.0 (置信度: 1.00)
+2026-06-08 21:15:55,751 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 92024.0
+2026-06-08 21:15:55,954 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 72014 = 72014.0 (置信度: 1.00)
+2026-06-08 21:15:55,954 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 72014.0
+2026-06-08 21:15:56,159 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 82014 = 82014.0 (置信度: 1.00)
+2026-06-08 21:15:56,160 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 82014.0
+2026-06-08 21:15:56,362 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 82014 = 82014.0 (置信度: 1.00)
+2026-06-08 21:15:56,362 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 82014.0
+2026-06-08 21:15:56,567 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 78014 = 78014.0 (置信度: 1.00)
+2026-06-08 21:15:56,568 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 78014.0
+2026-06-08 21:15:56,770 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 72014 = 72014.0 (置信度: 1.00)
+2026-06-08 21:15:56,771 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 72014.0
+2026-06-08 21:15:56,972 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 720112 = 720112.0 (置信度: 1.00)
+2026-06-08 21:15:56,972 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 720112.0
+2026-06-08 21:15:57,174 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 81014 = 81014.0 (置信度: 1.00)
+2026-06-08 21:15:57,175 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 81014.0
+2026-06-08 21:15:57,376 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 78015 = 78015.0 (置信度: 1.00)
+2026-06-08 21:15:57,377 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 78015.0
+2026-06-08 21:15:57,582 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 72015 = 72015.0 (置信度: 1.00)
+2026-06-08 21:15:57,583 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 72015.0
+2026-06-08 21:15:57,784 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 72014 = 72014.0 (置信度: 1.00)
+2026-06-08 21:15:57,784 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 72014.0
+2026-06-08 21:15:57,982 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 62004 = 62004.0 (置信度: 1.00)
+2026-06-08 21:15:57,983 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 62004.0
+2026-06-08 21:15:58,188 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 92005 = 92005.0 (置信度: 1.00)
+2026-06-08 21:15:58,189 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 92005.0
+2026-06-08 21:15:58,394 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 92004 = 92004.0 (置信度: 1.00)
+2026-06-08 21:15:58,395 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 92004.0
+2026-06-08 21:15:58,596 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 82005 = 82005.0 (置信度: 1.00)
+2026-06-08 21:15:58,598 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 82005.0
+2026-06-08 21:15:58,800 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 20051 = 20051.0 (置信度: 1.00)
+2026-06-08 21:15:58,800 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 20051.0
+2026-06-08 21:15:59,008 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 80041 = 80041.0 (置信度: 1.00)
+2026-06-08 21:15:59,008 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 80041.0
+2026-06-08 21:15:59,209 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 20032 = 20032.0 (置信度: 1.00)
+2026-06-08 21:15:59,211 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 20032.0
+2026-06-08 21:15:59,413 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 20022 = 20022.0 (置信度: 1.00)
+2026-06-08 21:15:59,414 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 20022.0
+2026-06-08 21:15:59,602 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 20022 = 20022.0 (置信度: 1.00)
+2026-06-08 21:15:59,603 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 20022.0
+2026-06-08 21:15:59,822 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 20001 = 20001.0 (置信度: 1.00)
+2026-06-08 21:15:59,823 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 20001.0
+2026-06-08 21:16:00,024 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 09994 = 9994.0 (置信度: 1.00)
+2026-06-08 21:16:00,024 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9994.0
+2026-06-08 21:16:00,212 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 09984 = 9984.0 (置信度: 1.00)
+2026-06-08 21:16:00,213 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9984.0
+2026-06-08 21:16:00,430 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 22235588 = 22235588.0 (置信度: 1.00)
+2026-06-08 21:16:00,431 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 22235588.0
+2026-06-08 21:16:00,619 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 2323226 = 2323226.0 (置信度: 1.00)
+2026-06-08 21:16:00,619 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 2323226.0
+2026-06-08 21:16:00,823 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 2325356 = 2325356.0 (置信度: 1.00)
+2026-06-08 21:16:00,824 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 2325356.0
+2026-06-08 21:16:01,026 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 2537555156 = 2537555156.0 (置信度: 1.00)
+2026-06-08 21:16:01,026 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 2537555156.0
+2026-06-08 21:16:01,245 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 8555356 = 8555356.0 (置信度: 1.00)
+2026-06-08 21:16:01,246 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 8555356.0
+2026-06-08 21:16:01,431 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 43755726 = 43755726.0 (置信度: 1.00)
+2026-06-08 21:16:01,432 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 43755726.0
+2026-06-08 21:16:01,635 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 455556 = 455556.0 (置信度: 1.00)
+2026-06-08 21:16:01,636 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 455556.0
+2026-06-08 21:16:01,851 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 58526 = 58526.0 (置信度: 1.00)
+2026-06-08 21:16:01,856 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 58526.0
+2026-06-08 21:16:02,056 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 626 = 626.0 (置信度: 1.00)
+2026-06-08 21:16:02,056 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 626.0
+2026-06-08 21:16:02,258 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 65 = 65.0 (置信度: 1.00)
+2026-06-08 21:16:02,259 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 65.0
+2026-06-08 21:16:02,651 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 66 = 66.0 (置信度: 1.00)
+2026-06-08 21:16:02,652 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 66.0
+2026-06-08 21:16:02,855 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 226 = 226.0 (置信度: 1.00)
+2026-06-08 21:16:02,855 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 226.0
+2026-06-08 21:16:03,060 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 611558 = 611558.0 (置信度: 1.00)
+2026-06-08 21:16:03,061 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 611558.0
+2026-06-08 21:16:03,263 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 166 = 166.0 (置信度: 1.00)
+2026-06-08 21:16:03,263 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 166.0
+2026-06-08 21:16:03,466 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 12566 = 12566.0 (置信度: 1.00)
+2026-06-08 21:16:03,467 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 12566.0
+2026-06-08 21:16:03,668 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 122 = 122.0 (置信度: 1.00)
+2026-06-08 21:16:03,669 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 122.0
+2026-06-08 21:16:03,872 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 121 = 121.0 (置信度: 1.00)
+2026-06-08 21:16:03,872 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 121.0
+2026-06-08 21:16:04,079 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 155 = 155.0 (置信度: 1.00)
+2026-06-08 21:16:04,079 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 155.0
+2026-06-08 21:16:04,280 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 05 = 5.0 (置信度: 1.00)
+2026-06-08 21:16:04,280 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5.0
+2026-06-08 21:16:04,483 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 56 = 56.0 (置信度: 1.00)
+2026-06-08 21:16:04,484 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 56.0
+2026-06-08 21:16:04,689 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 50528 = 50528.0 (置信度: 1.00)
+2026-06-08 21:16:04,690 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 50528.0
+2026-06-08 21:16:04,891 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5026 = 5026.0 (置信度: 1.00)
+2026-06-08 21:16:04,892 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5026.0
+2026-06-08 21:16:05,095 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5026 = 5026.0 (置信度: 1.00)
+2026-06-08 21:16:05,096 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5026.0
+2026-06-08 21:16:05,298 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0526 = 526.0 (置信度: 1.00)
+2026-06-08 21:16:05,298 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 526.0
+2026-06-08 21:16:05,502 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0526 = 526.0 (置信度: 1.00)
+2026-06-08 21:16:05,502 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 526.0
+2026-06-08 21:16:05,703 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 05 = 5.0 (置信度: 1.00)
+2026-06-08 21:16:05,704 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5.0
+2026-06-08 21:16:05,907 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 028 = 28.0 (置信度: 1.00)
+2026-06-08 21:16:05,908 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 28.0
+2026-06-08 21:16:06,113 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 026 = 26.0 (置信度: 1.00)
+2026-06-08 21:16:06,113 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 26.0
+2026-06-08 21:16:06,319 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 026 = 26.0 (置信度: 1.00)
+2026-06-08 21:16:06,320 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 26.0
+2026-06-08 21:16:06,526 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 028 = 28.0 (置信度: 1.00)
+2026-06-08 21:16:06,527 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 28.0
+2026-06-08 21:16:06,726 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5028 = 5028.0 (置信度: 1.00)
+2026-06-08 21:16:06,727 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5028.0
+2026-06-08 21:16:07,131 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 028 = 28.0 (置信度: 1.00)
+2026-06-08 21:16:07,132 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 28.0
+2026-06-08 21:16:07,336 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 020 = 20.0 (置信度: 1.00)
+2026-06-08 21:16:07,337 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 20.0
+2026-06-08 21:16:07,742 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5020 = 5020.0 (置信度: 1.00)
+2026-06-08 21:16:07,743 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5020.0
+2026-06-08 21:16:07,945 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5026 = 5026.0 (置信度: 1.00)
+2026-06-08 21:16:07,945 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5026.0
+2026-06-08 21:16:08,144 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 020 = 20.0 (置信度: 1.00)
+2026-06-08 21:16:08,145 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 20.0
+2026-06-08 21:16:08,348 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 028 = 28.0 (置信度: 1.00)
+2026-06-08 21:16:08,348 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 28.0
+2026-06-08 21:16:08,552 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 020 = 20.0 (置信度: 1.00)
+2026-06-08 21:16:08,553 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 20.0
+2026-06-08 21:16:08,744 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 026 = 26.0 (置信度: 1.00)
+2026-06-08 21:16:08,744 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 26.0
+2026-06-08 21:16:08,950 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 026 = 26.0 (置信度: 1.00)
+2026-06-08 21:16:08,950 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 26.0
+2026-06-08 21:16:09,155 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 026 = 26.0 (置信度: 1.00)
+2026-06-08 21:16:09,155 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 26.0
+2026-06-08 21:16:09,360 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 020 = 20.0 (置信度: 1.00)
+2026-06-08 21:16:09,360 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 20.0
+2026-06-08 21:16:09,560 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 020 = 20.0 (置信度: 1.00)
+2026-06-08 21:16:09,560 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 20.0
+2026-06-08 21:16:09,763 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 020 = 20.0 (置信度: 1.00)
+2026-06-08 21:16:09,763 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 20.0
+2026-06-08 21:16:09,966 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5020 = 5020.0 (置信度: 1.00)
+2026-06-08 21:16:09,966 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5020.0
+2026-06-08 21:16:10,173 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 026 = 26.0 (置信度: 1.00)
+2026-06-08 21:16:10,174 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 26.0
+2026-06-08 21:16:10,373 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 026 = 26.0 (置信度: 1.00)
+2026-06-08 21:16:10,373 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 26.0
+2026-06-08 21:16:10,576 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 026 = 26.0 (置信度: 1.00)
+2026-06-08 21:16:10,576 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 26.0
+2026-06-08 21:16:10,778 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 026 = 26.0 (置信度: 1.00)
+2026-06-08 21:16:10,778 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 26.0
+2026-06-08 21:16:10,983 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55026 = 55026.0 (置信度: 1.00)
+2026-06-08 21:16:10,983 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55026.0
+2026-06-08 21:16:11,184 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 026 = 26.0 (置信度: 1.00)
+2026-06-08 21:16:11,185 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 26.0
+2026-06-08 21:16:11,390 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 026 = 26.0 (置信度: 1.00)
+2026-06-08 21:16:11,394 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 26.0
+2026-06-08 21:16:11,590 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 026 = 26.0 (置信度: 1.00)
+2026-06-08 21:16:11,590 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 26.0
+2026-06-08 21:16:11,794 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 036 = 36.0 (置信度: 1.00)
+2026-06-08 21:16:11,794 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 36.0
+2026-06-08 21:16:12,001 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 026 = 26.0 (置信度: 1.00)
+2026-06-08 21:16:12,001 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 26.0
+2026-06-08 21:16:12,205 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 026 = 26.0 (置信度: 1.00)
+2026-06-08 21:16:12,205 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 26.0
+2026-06-08 21:16:12,409 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 056 = 56.0 (置信度: 1.00)
+2026-06-08 21:16:12,410 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 56.0
+2026-06-08 21:16:12,610 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 056 = 56.0 (置信度: 1.00)
+2026-06-08 21:16:12,611 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 56.0
+2026-06-08 21:16:12,814 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:16:12,815 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:16:13,016 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 506 = 506.0 (置信度: 1.00)
+2026-06-08 21:16:13,017 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 506.0
+2026-06-08 21:16:13,218 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:16:13,219 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:16:13,422 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0556 = 556.0 (置信度: 1.00)
+2026-06-08 21:16:13,423 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 556.0
+2026-06-08 21:16:13,625 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 09556 = 9556.0 (置信度: 1.00)
+2026-06-08 21:16:13,626 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9556.0
+2026-06-08 21:16:13,831 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 031626 = 31626.0 (置信度: 1.00)
+2026-06-08 21:16:13,832 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 31626.0
+2026-06-08 21:16:14,037 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 022 = 22.0 (置信度: 1.00)
+2026-06-08 21:16:14,038 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 22.0
+2026-06-08 21:16:14,241 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 03216 = 3216.0 (置信度: 1.00)
+2026-06-08 21:16:14,242 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 3216.0
+2026-06-08 21:16:14,441 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 03516 = 3516.0 (置信度: 1.00)
+2026-06-08 21:16:14,441 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 3516.0
+2026-06-08 21:16:14,642 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0326 = 326.0 (置信度: 1.00)
+2026-06-08 21:16:14,643 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 326.0
+2026-06-08 21:16:14,846 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 056 = 56.0 (置信度: 1.00)
+2026-06-08 21:16:14,846 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 56.0
+2026-06-08 21:16:15,050 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 066 = 66.0 (置信度: 1.00)
+2026-06-08 21:16:15,051 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 66.0
+2026-06-08 21:16:15,255 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 062 = 62.0 (置信度: 1.00)
+2026-06-08 21:16:15,256 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 62.0
+2026-06-08 21:16:15,459 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0326 = 326.0 (置信度: 1.00)
+2026-06-08 21:16:15,480 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 326.0
+2026-06-08 21:16:15,663 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0336 = 336.0 (置信度: 1.00)
+2026-06-08 21:16:15,663 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 336.0
+2026-06-08 21:16:15,866 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0326 = 326.0 (置信度: 1.00)
+2026-06-08 21:16:15,867 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 326.0
+2026-06-08 21:16:16,068 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0322 = 322.0 (置信度: 1.00)
+2026-06-08 21:16:16,069 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 322.0
+2026-06-08 21:16:16,274 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0322 = 322.0 (置信度: 1.00)
+2026-06-08 21:16:16,275 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 322.0
+2026-06-08 21:16:16,474 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0332 = 332.0 (置信度: 1.00)
+2026-06-08 21:16:16,474 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 332.0
+2026-06-08 21:16:16,675 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0326 = 326.0 (置信度: 1.00)
+2026-06-08 21:16:16,675 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 326.0
+2026-06-08 21:16:16,874 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0356 = 356.0 (置信度: 1.00)
+2026-06-08 21:16:16,875 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 356.0
+2026-06-08 21:16:17,079 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0356 = 356.0 (置信度: 1.00)
+2026-06-08 21:16:17,079 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 356.0
+2026-06-08 21:16:17,282 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0322 = 322.0 (置信度: 1.00)
+2026-06-08 21:16:17,282 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 322.0
+2026-06-08 21:16:17,484 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 96332 = 96332.0 (置信度: 1.00)
+2026-06-08 21:16:17,485 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 96332.0
+2026-06-08 21:16:17,686 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0322 = 322.0 (置信度: 1.00)
+2026-06-08 21:16:17,687 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 322.0
+2026-06-08 21:16:17,891 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 92326 = 92326.0 (置信度: 1.00)
+2026-06-08 21:16:17,892 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 92326.0
+2026-06-08 21:16:18,093 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 963222 = 963222.0 (置信度: 1.00)
+2026-06-08 21:16:18,094 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 963222.0
+2026-06-08 21:16:18,300 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 96322 = 96322.0 (置信度: 1.00)
+2026-06-08 21:16:18,300 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 96322.0
+2026-06-08 21:16:18,500 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 983552 = 983552.0 (置信度: 1.00)
+2026-06-08 21:16:18,500 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 983552.0
+2026-06-08 21:16:18,703 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 96322 = 96322.0 (置信度: 1.00)
+2026-06-08 21:16:18,704 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 96322.0
+2026-06-08 21:16:18,910 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 6083556 = 6083556.0 (置信度: 1.00)
+2026-06-08 21:16:18,911 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6083556.0
+2026-06-08 21:16:19,116 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 0322562 = 322562.0 (置信度: 1.00)
+2026-06-08 21:16:19,116 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 322562.0
+2026-06-08 21:16:19,322 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55555312 = 55555312.0 (置信度: 1.00)
+2026-06-08 21:16:19,323 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55555312.0
+2026-06-08 21:16:19,510 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5555516116 = 5555516116.0 (置信度: 1.00)
+2026-06-08 21:16:19,511 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5555516116.0
+2026-06-08 21:16:19,733 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9535115556 = 9535115556.0 (置信度: 1.00)
+2026-06-08 21:16:19,734 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9535115556.0
+2026-06-08 21:16:19,916 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 552515556 = 552515556.0 (置信度: 1.00)
+2026-06-08 21:16:19,917 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 552515556.0
+2026-06-08 21:16:20,133 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 22115152 = 22115152.0 (置信度: 1.00)
+2026-06-08 21:16:20,134 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 22115152.0
+2026-06-08 21:16:20,336 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 52531516 = 52531516.0 (置信度: 1.00)
+2026-06-08 21:16:20,336 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 52531516.0
+2026-06-08 21:16:20,537 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 51211512 = 51211512.0 (置信度: 1.00)
+2026-06-08 21:16:20,538 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 51211512.0
+2026-06-08 21:16:20,742 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5551556 = 5551556.0 (置信度: 1.00)
+2026-06-08 21:16:20,742 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5551556.0
+2026-06-08 21:16:20,944 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 255532 = 255532.0 (置信度: 1.00)
+2026-06-08 21:16:20,945 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 255532.0
+2026-06-08 21:16:21,148 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 05532 = 5532.0 (置信度: 1.00)
+2026-06-08 21:16:21,149 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5532.0
+2026-06-08 21:16:21,351 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 052553 = 52553.0 (置信度: 1.00)
+2026-06-08 21:16:21,351 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 52553.0
+2026-06-08 21:16:21,554 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 05551575 = 5551575.0 (置信度: 1.00)
+2026-06-08 21:16:21,555 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5551575.0
+2026-06-08 21:16:21,757 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 03235 = 3235.0 (置信度: 1.00)
+2026-06-08 21:16:21,758 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 3235.0
+2026-06-08 21:16:21,947 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 00534 = 534.0 (置信度: 1.00)
+2026-06-08 21:16:21,947 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 534.0
+2026-06-08 21:16:22,149 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 057 = 57.0 (置信度: 1.00)
+2026-06-08 21:16:22,150 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 57.0
+2026-06-08 21:16:22,355 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 056 = 56.0 (置信度: 1.00)
+2026-06-08 21:16:22,356 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 56.0
+2026-06-08 21:16:22,558 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 65566 = 65566.0 (置信度: 1.00)
+2026-06-08 21:16:22,559 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 65566.0
+2026-06-08 21:16:22,762 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 586 = 586.0 (置信度: 1.00)
+2026-06-08 21:16:22,762 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 586.0
+2026-06-08 21:16:22,968 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:16:22,968 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:16:23,168 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:16:23,168 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:16:23,372 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:16:23,372 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:16:23,577 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:16:23,577 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:16:23,780 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:16:23,780 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:16:23,987 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:16:23,987 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:16:24,193 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:16:24,194 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:16:24,396 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:16:24,396 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:16:24,600 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:16:24,600 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:16:24,805 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:16:24,805 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:16:25,007 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:16:25,026 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:16:25,210 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:16:25,210 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:16:25,414 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:16:25,414 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:16:25,640 [MainThread] INFO SegmentSense.ROIFinder(main.py:373): ROI: (0,0,640,480), 候选数: 4
+2026-06-08 21:16:25,644 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 586 = 586.0 (置信度: 1.00)
+2026-06-08 21:16:25,645 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 586.0
+2026-06-08 21:16:25,808 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 586 = 586.0 (置信度: 1.00)
+2026-06-08 21:16:25,808 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 586.0
+2026-06-08 21:16:26,025 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 586 = 586.0 (置信度: 1.00)
+2026-06-08 21:16:26,026 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 586.0
+2026-06-08 21:16:26,228 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55586 = 55586.0 (置信度: 1.00)
+2026-06-08 21:16:26,229 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55586.0
+2026-06-08 21:16:26,418 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 555586 = 555586.0 (置信度: 1.00)
+2026-06-08 21:16:26,419 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 555586.0
+2026-06-08 21:16:26,624 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 555586 = 555586.0 (置信度: 1.00)
+2026-06-08 21:16:26,625 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 555586.0
+2026-06-08 21:16:26,827 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 555586 = 555586.0 (置信度: 1.00)
+2026-06-08 21:16:26,828 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 555586.0
+2026-06-08 21:16:27,034 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55555566 = 55555566.0 (置信度: 1.00)
+2026-06-08 21:16:27,035 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55555566.0
+2026-06-08 21:16:27,235 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55525566 = 55525566.0 (置信度: 1.00)
+2026-06-08 21:16:27,236 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55525566.0
+2026-06-08 21:16:27,436 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 2551256 = 2551256.0 (置信度: 1.00)
+2026-06-08 21:16:27,437 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 2551256.0
+2026-06-08 21:16:27,645 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5551556 = 5551556.0 (置信度: 1.00)
+2026-06-08 21:16:27,646 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5551556.0
+2026-06-08 21:16:27,844 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5553356 = 5553356.0 (置信度: 1.00)
+2026-06-08 21:16:27,844 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5553356.0
+2026-06-08 21:16:28,050 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 555571156 = 555571156.0 (置信度: 1.00)
+2026-06-08 21:16:28,051 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 555571156.0
+2026-06-08 21:16:28,252 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 35557566 = 35557566.0 (置信度: 1.00)
+2026-06-08 21:16:28,253 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 35557566.0
+2026-06-08 21:16:28,456 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 255375296 = 255375296.0 (置信度: 1.00)
+2026-06-08 21:16:28,457 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 255375296.0
+2026-06-08 21:16:28,658 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 255511916 = 255511916.0 (置信度: 1.00)
+2026-06-08 21:16:28,658 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 255511916.0
+2026-06-08 21:16:28,864 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 555556196 = 555556196.0 (置信度: 1.00)
+2026-06-08 21:16:28,865 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 555556196.0
+2026-06-08 21:16:29,066 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5555196 = 5555196.0 (置信度: 1.00)
+2026-06-08 21:16:29,067 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5555196.0
+2026-06-08 21:16:29,273 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 2555196 = 2555196.0 (置信度: 1.00)
+2026-06-08 21:16:29,273 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 2555196.0
+2026-06-08 21:16:29,476 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5555211596 = 5555211596.0 (置信度: 1.00)
+2026-06-08 21:16:29,477 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5555211596.0
+2026-06-08 21:16:29,679 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5555215596 = 5555215596.0 (置信度: 1.00)
+2026-06-08 21:16:29,680 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5555215596.0
+2026-06-08 21:16:29,883 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5255296 = 5255296.0 (置信度: 1.00)
+2026-06-08 21:16:29,884 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5255296.0
+2026-06-08 21:16:30,087 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55555596 = 55555596.0 (置信度: 1.00)
+2026-06-08 21:16:30,088 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55555596.0
+2026-06-08 21:16:30,277 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55525596 = 55525596.0 (置信度: 1.00)
+2026-06-08 21:16:30,277 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55525596.0
+2026-06-08 21:16:30,496 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 555525596 = 555525596.0 (置信度: 1.00)
+2026-06-08 21:16:30,496 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 555525596.0
+2026-06-08 21:16:30,698 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5355255196 = 5355255196.0 (置信度: 1.00)
+2026-06-08 21:16:30,698 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5355255196.0
+2026-06-08 21:16:30,900 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5515515256 = 5515515256.0 (置信度: 1.00)
+2026-06-08 21:16:30,901 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5515515256.0
+2026-06-08 21:16:31,105 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 22535556 = 22535556.0 (置信度: 1.00)
+2026-06-08 21:16:31,105 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 22535556.0
+2026-06-08 21:16:31,311 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 135556 = 135556.0 (置信度: 1.00)
+2026-06-08 21:16:31,311 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 135556.0
+2026-06-08 21:16:31,514 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 2151316 = 2151316.0 (置信度: 1.00)
+2026-06-08 21:16:31,515 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 2151316.0
+2026-06-08 21:16:31,712 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5512566 = 5512566.0 (置信度: 1.00)
+2026-06-08 21:16:31,713 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5512566.0
+2026-06-08 21:16:31,918 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 566 = 566.0 (置信度: 1.00)
+2026-06-08 21:16:31,918 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 566.0
+2026-06-08 21:16:32,122 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 86 = 86.0 (置信度: 1.00)
+2026-06-08 21:16:32,123 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 86.0
+2026-06-08 21:16:32,324 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:16:32,325 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:16:32,527 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:16:32,528 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:16:32,730 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:16:32,730 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:16:32,933 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:16:32,934 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:16:33,135 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 51786 = 51786.0 (置信度: 1.00)
+2026-06-08 21:16:33,136 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 51786.0
+2026-06-08 21:16:33,339 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55586 = 55586.0 (置信度: 1.00)
+2026-06-08 21:16:33,340 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55586.0
+2026-06-08 21:16:33,541 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 3555386 = 3555386.0 (置信度: 1.00)
+2026-06-08 21:16:33,541 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 3555386.0
+2026-06-08 21:16:33,747 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 525566 = 525566.0 (置信度: 1.00)
+2026-06-08 21:16:33,748 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 525566.0
+2026-06-08 21:16:33,952 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 555656 = 555656.0 (置信度: 1.00)
+2026-06-08 21:16:33,953 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 555656.0
+2026-06-08 21:16:34,156 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 555666 = 555666.0 (置信度: 1.00)
+2026-06-08 21:16:34,157 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 555666.0
+2026-06-08 21:16:34,360 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 12535556 = 12535556.0 (置信度: 1.00)
+2026-06-08 21:16:34,360 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 12535556.0
+2026-06-08 21:16:34,561 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55555556 = 55555556.0 (置信度: 1.00)
+2026-06-08 21:16:34,566 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55555556.0
+2026-06-08 21:16:34,765 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55152526 = 55152526.0 (置信度: 1.00)
+2026-06-08 21:16:34,766 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55152526.0
+2026-06-08 21:16:34,970 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 531153356 = 531153356.0 (置信度: 1.00)
+2026-06-08 21:16:34,971 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 531153356.0
+2026-06-08 21:16:35,175 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 32533556 = 32533556.0 (置信度: 1.00)
+2026-06-08 21:16:35,176 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 32533556.0
+2026-06-08 21:16:35,377 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5152726 = 5152726.0 (置信度: 1.00)
+2026-06-08 21:16:35,377 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5152726.0
+2026-06-08 21:16:35,580 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5125726 = 5125726.0 (置信度: 1.00)
+2026-06-08 21:16:35,580 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5125726.0
+2026-06-08 21:16:35,784 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 51555126 = 51555126.0 (置信度: 1.00)
+2026-06-08 21:16:35,784 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 51555126.0
+2026-06-08 21:16:35,988 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 585251116 = 585251116.0 (置信度: 1.00)
+2026-06-08 21:16:35,989 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 585251116.0
+2026-06-08 21:16:36,190 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 355351556 = 355351556.0 (置信度: 1.00)
+2026-06-08 21:16:36,191 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 355351556.0
+2026-06-08 21:16:36,393 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 555255656 = 555255656.0 (置信度: 1.00)
+2026-06-08 21:16:36,394 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 555255656.0
+2026-06-08 21:16:36,597 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 555355558 = 555355558.0 (置信度: 1.00)
+2026-06-08 21:16:36,598 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 555355558.0
+2026-06-08 21:16:36,800 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 535255358 = 535255358.0 (置信度: 1.00)
+2026-06-08 21:16:36,801 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 535255358.0
+2026-06-08 21:16:37,005 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55525528 = 55525528.0 (置信度: 1.00)
+2026-06-08 21:16:37,005 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55525528.0
+2026-06-08 21:16:37,207 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5152515358 = 5152515358.0 (置信度: 1.00)
+2026-06-08 21:16:37,208 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5152515358.0
+2026-06-08 21:16:37,411 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 155255258 = 155255258.0 (置信度: 1.00)
+2026-06-08 21:16:37,412 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 155255258.0
+2026-06-08 21:16:37,614 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 555251358 = 555251358.0 (置信度: 1.00)
+2026-06-08 21:16:37,614 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 555251358.0
+2026-06-08 21:16:37,822 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 525251258 = 525251258.0 (置信度: 1.00)
+2026-06-08 21:16:37,823 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 525251258.0
+2026-06-08 21:16:38,023 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5252571358 = 5252571358.0 (置信度: 1.00)
+2026-06-08 21:16:38,023 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5252571358.0
+2026-06-08 21:16:38,227 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 555557558 = 555557558.0 (置信度: 1.00)
+2026-06-08 21:16:38,228 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 555557558.0
+2026-06-08 21:16:38,429 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 1515551658 = 1515551658.0 (置信度: 1.00)
+2026-06-08 21:16:38,431 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 1515551658.0
+2026-06-08 21:16:38,635 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 225556 = 225556.0 (置信度: 1.00)
+2026-06-08 21:16:38,654 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 225556.0
+2026-06-08 21:16:38,823 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 2526 = 2526.0 (置信度: 1.00)
+2026-06-08 21:16:38,824 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 2526.0
+2026-06-08 21:16:39,026 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 51596 = 51596.0 (置信度: 1.00)
+2026-06-08 21:16:39,026 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 51596.0
+2026-06-08 21:16:40,246 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 586 = 586.0 (置信度: 1.00)
+2026-06-08 21:16:40,247 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 586.0
+2026-06-08 21:16:40,449 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 506 = 506.0 (置信度: 1.00)
+2026-06-08 21:16:40,449 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 506.0
+2026-06-08 21:16:40,653 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 58556 = 58556.0 (置信度: 1.00)
+2026-06-08 21:16:40,654 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 58556.0
+2026-06-08 21:16:40,855 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 506 = 506.0 (置信度: 1.00)
+2026-06-08 21:16:40,856 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 506.0
+2026-06-08 21:16:41,059 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5036 = 5036.0 (置信度: 1.00)
+2026-06-08 21:16:41,059 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5036.0
+2026-06-08 21:16:41,265 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 2016 = 2016.0 (置信度: 1.00)
+2026-06-08 21:16:41,266 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 2016.0
+2026-06-08 21:16:41,469 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5056 = 5056.0 (置信度: 1.00)
+2026-06-08 21:16:41,470 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5056.0
+2026-06-08 21:16:41,673 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 2016 = 2016.0 (置信度: 1.00)
+2026-06-08 21:16:41,674 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 2016.0
+2026-06-08 21:16:41,877 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 2016 = 2016.0 (置信度: 1.00)
+2026-06-08 21:16:41,877 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 2016.0
+2026-06-08 21:16:42,081 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 286 = 286.0 (置信度: 1.00)
+2026-06-08 21:16:42,082 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 286.0
+2026-06-08 21:16:42,281 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 586 = 586.0 (置信度: 1.00)
+2026-06-08 21:16:42,282 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 586.0
+2026-06-08 21:16:42,487 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 586 = 586.0 (置信度: 1.00)
+2026-06-08 21:16:42,488 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 586.0
+2026-06-08 21:16:42,691 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 286 = 286.0 (置信度: 1.00)
+2026-06-08 21:16:42,691 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 286.0
+2026-06-08 21:16:42,894 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 506 = 506.0 (置信度: 1.00)
+2026-06-08 21:16:42,895 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 506.0
+2026-06-08 21:16:43,099 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 206 = 206.0 (置信度: 1.00)
+2026-06-08 21:16:43,099 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 206.0
+2026-06-08 21:16:43,304 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 506 = 506.0 (置信度: 1.00)
+2026-06-08 21:16:43,304 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 506.0
+2026-06-08 21:16:43,506 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 206 = 206.0 (置信度: 1.00)
+2026-06-08 21:16:43,506 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 206.0
+2026-06-08 21:16:43,708 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 106 = 106.0 (置信度: 1.00)
+2026-06-08 21:16:43,709 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 106.0
+2026-06-08 21:16:43,911 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 2036 = 2036.0 (置信度: 1.00)
+2026-06-08 21:16:43,911 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 2036.0
+2026-06-08 21:16:44,117 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5056 = 5056.0 (置信度: 1.00)
+2026-06-08 21:16:44,118 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5056.0
+2026-06-08 21:16:44,322 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 106 = 106.0 (置信度: 1.00)
+2026-06-08 21:16:44,323 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 106.0
+2026-06-08 21:16:44,524 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5056 = 5056.0 (置信度: 1.00)
+2026-06-08 21:16:44,525 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5056.0
+2026-06-08 21:16:44,726 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 506 = 506.0 (置信度: 1.00)
+2026-06-08 21:16:44,727 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 506.0
+2026-06-08 21:16:45,338 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 50226 = 50226.0 (置信度: 1.00)
+2026-06-08 21:16:45,339 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 50226.0
+2026-06-08 21:16:45,527 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 185226 = 185226.0 (置信度: 1.00)
+2026-06-08 21:16:45,528 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 185226.0
+2026-06-08 21:16:45,730 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 10666 = 10666.0 (置信度: 1.00)
+2026-06-08 21:16:45,730 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 10666.0
+2026-06-08 21:16:45,934 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:16:45,935 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:16:46,137 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 68 = 68.0 (置信度: 1.00)
+2026-06-08 21:16:46,137 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 68.0
+2026-06-08 21:16:46,547 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 636 = 636.0 (置信度: 1.00)
+2026-06-08 21:16:46,547 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 636.0
+2026-06-08 21:16:46,954 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 616 = 616.0 (置信度: 1.00)
+2026-06-08 21:16:46,955 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 616.0
+2026-06-08 21:16:47,157 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 666 = 666.0 (置信度: 1.00)
+2026-06-08 21:16:47,158 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 666.0
+2026-06-08 21:16:47,358 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 64 = 64.0 (置信度: 1.00)
+2026-06-08 21:16:47,359 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 64.0
+2026-06-08 21:16:47,561 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 64 = 64.0 (置信度: 1.00)
+2026-06-08 21:16:47,561 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 64.0
+2026-06-08 21:16:47,769 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 655356 = 655356.0 (置信度: 1.00)
+2026-06-08 21:16:47,770 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 655356.0
+2026-06-08 21:16:47,968 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 6656 = 6656.0 (置信度: 1.00)
+2026-06-08 21:16:47,969 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6656.0
+2026-06-08 21:16:48,173 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 6556 = 6556.0 (置信度: 1.00)
+2026-06-08 21:16:48,194 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6556.0
+2026-06-08 21:16:48,378 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 911255526 = 911255526.0 (置信度: 1.00)
+2026-06-08 21:16:48,378 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 911255526.0
+2026-06-08 21:16:48,585 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 511555226 = 511555226.0 (置信度: 1.00)
+2026-06-08 21:16:48,585 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 511555226.0
+2026-06-08 21:16:48,789 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5755226 = 5755226.0 (置信度: 1.00)
+2026-06-08 21:16:48,790 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5755226.0
+2026-06-08 21:16:48,994 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5353226 = 5353226.0 (置信度: 1.00)
+2026-06-08 21:16:48,995 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5353226.0
+2026-06-08 21:16:49,197 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5755526 = 5755526.0 (置信度: 1.00)
+2026-06-08 21:16:49,198 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5755526.0
+2026-06-08 21:16:49,400 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5355226 = 5355226.0 (置信度: 1.00)
+2026-06-08 21:16:49,401 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5355226.0
+2026-06-08 21:16:49,606 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5355556 = 5355556.0 (置信度: 1.00)
+2026-06-08 21:16:49,606 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5355556.0
+2026-06-08 21:16:49,792 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5656 = 5656.0 (置信度: 1.00)
+2026-06-08 21:16:49,793 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5656.0
+2026-06-08 21:16:49,995 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55556 = 55556.0 (置信度: 1.00)
+2026-06-08 21:16:49,997 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55556.0
+2026-06-08 21:16:50,199 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5356 = 5356.0 (置信度: 1.00)
+2026-06-08 21:16:50,200 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5356.0
+2026-06-08 21:16:50,402 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 566 = 566.0 (置信度: 1.00)
+2026-06-08 21:16:50,402 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 566.0
+2026-06-08 21:16:50,606 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55556 = 55556.0 (置信度: 1.00)
+2026-06-08 21:16:50,607 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55556.0
+2026-06-08 21:16:50,812 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 556 = 556.0 (置信度: 1.00)
+2026-06-08 21:16:50,813 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 556.0
+2026-06-08 21:16:51,015 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 555 = 555.0 (置信度: 1.00)
+2026-06-08 21:16:51,016 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 555.0
+2026-06-08 21:16:51,219 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5159 = 5159.0 (置信度: 1.00)
+2026-06-08 21:16:51,220 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5159.0
+2026-06-08 21:16:51,424 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5559 = 5559.0 (置信度: 1.00)
+2026-06-08 21:16:51,425 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5559.0
+2026-06-08 21:16:51,626 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55558 = 55558.0 (置信度: 1.00)
+2026-06-08 21:16:51,627 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55558.0
+2026-06-08 21:16:51,830 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 551559 = 551559.0 (置信度: 1.00)
+2026-06-08 21:16:51,831 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 551559.0
+2026-06-08 21:16:52,035 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5551558 = 5551558.0 (置信度: 1.00)
+2026-06-08 21:16:52,036 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5551558.0
+2026-06-08 21:16:52,239 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 551558 = 551558.0 (置信度: 1.00)
+2026-06-08 21:16:52,240 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 551558.0
+2026-06-08 21:16:52,442 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5558 = 5558.0 (置信度: 1.00)
+2026-06-08 21:16:52,443 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5558.0
+2026-06-08 21:16:52,636 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 558 = 558.0 (置信度: 1.00)
+2026-06-08 21:16:52,637 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 558.0
+2026-06-08 21:16:52,850 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5158 = 5158.0 (置信度: 1.00)
+2026-06-08 21:16:52,851 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5158.0
+2026-06-08 21:16:53,053 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 555528 = 555528.0 (置信度: 1.00)
+2026-06-08 21:16:53,054 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 555528.0
+2026-06-08 21:16:53,259 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5556 = 5556.0 (置信度: 1.00)
+2026-06-08 21:16:53,261 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5556.0
+2026-06-08 21:16:53,459 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 551558 = 551558.0 (置信度: 1.00)
+2026-06-08 21:16:53,460 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 551558.0
+2026-06-08 21:16:53,664 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55558 = 55558.0 (置信度: 1.00)
+2026-06-08 21:16:53,664 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55558.0
+2026-06-08 21:16:53,868 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55526 = 55526.0 (置信度: 1.00)
+2026-06-08 21:16:53,869 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55526.0
+2026-06-08 21:16:54,069 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5555556 = 5555556.0 (置信度: 1.00)
+2026-06-08 21:16:54,069 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5555556.0
+2026-06-08 21:16:54,273 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5656 = 5656.0 (置信度: 1.00)
+2026-06-08 21:16:54,274 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5656.0
+2026-06-08 21:16:54,482 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 56556 = 56556.0 (置信度: 1.00)
+2026-06-08 21:16:54,482 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 56556.0
+2026-06-08 21:16:54,680 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 556556 = 556556.0 (置信度: 1.00)
+2026-06-08 21:16:54,681 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 556556.0
+2026-06-08 21:16:54,884 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5655556 = 5655556.0 (置信度: 1.00)
+2026-06-08 21:16:54,884 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5655556.0
+2026-06-08 21:16:55,086 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55625556 = 55625556.0 (置信度: 1.00)
+2026-06-08 21:16:55,087 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55625556.0
+2026-06-08 21:16:55,290 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 556550 = 556550.0 (置信度: 1.00)
+2026-06-08 21:16:55,292 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 556550.0
+2026-06-08 21:16:55,494 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 556557 = 556557.0 (置信度: 1.00)
+2026-06-08 21:16:55,495 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 556557.0
+2026-06-08 21:16:55,701 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55633 = 55633.0 (置信度: 1.00)
+2026-06-08 21:16:55,701 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55633.0
+2026-06-08 21:16:55,903 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5565220 = 5565220.0 (置信度: 1.00)
+2026-06-08 21:16:55,903 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5565220.0
+2026-06-08 21:16:56,107 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55159 = 55159.0 (置信度: 1.00)
+2026-06-08 21:16:56,107 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55159.0
+2026-06-08 21:16:56,317 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5515228 = 5515228.0 (置信度: 1.00)
+2026-06-08 21:16:56,317 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5515228.0
+2026-06-08 21:16:56,515 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5565520 = 5565520.0 (置信度: 1.00)
+2026-06-08 21:16:56,515 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5565520.0
+2026-06-08 21:16:56,718 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5655250 = 5655250.0 (置信度: 1.00)
+2026-06-08 21:16:56,719 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5655250.0
+2026-06-08 21:16:56,924 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 51655250 = 51655250.0 (置信度: 1.00)
+2026-06-08 21:16:56,925 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 51655250.0
+2026-06-08 21:16:57,126 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 551655550 = 551655550.0 (置信度: 1.00)
+2026-06-08 21:16:57,127 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 551655550.0
+2026-06-08 21:16:57,332 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55225557 = 55225557.0 (置信度: 1.00)
+2026-06-08 21:16:57,332 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55225557.0
+2026-06-08 21:16:57,532 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55222537 = 55222537.0 (置信度: 1.00)
+2026-06-08 21:16:57,532 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55222537.0
+2026-06-08 21:16:57,735 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55223237 = 55223237.0 (置信度: 1.00)
+2026-06-08 21:16:57,737 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55223237.0
+2026-06-08 21:16:57,937 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55222237 = 55222237.0 (置信度: 1.00)
+2026-06-08 21:16:57,938 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55222237.0
+2026-06-08 21:16:58,141 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55255237 = 55255237.0 (置信度: 1.00)
+2026-06-08 21:16:58,142 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55255237.0
+2026-06-08 21:16:58,345 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55523237 = 55523237.0 (置信度: 1.00)
+2026-06-08 21:16:58,345 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55523237.0
+2026-06-08 21:16:58,549 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55125237 = 55125237.0 (置信度: 1.00)
+2026-06-08 21:16:58,550 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55125237.0
+2026-06-08 21:16:58,753 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5552255237 = 5552255237.0 (置信度: 1.00)
+2026-06-08 21:16:58,754 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5552255237.0
+2026-06-08 21:16:58,958 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 35125230 = 35125230.0 (置信度: 1.00)
+2026-06-08 21:16:58,959 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 35125230.0
+2026-06-08 21:16:59,160 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55125537 = 55125537.0 (置信度: 1.00)
+2026-06-08 21:16:59,161 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55125537.0
+2026-06-08 21:16:59,362 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55125237 = 55125237.0 (置信度: 1.00)
+2026-06-08 21:16:59,362 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55125237.0
+2026-06-08 21:16:59,567 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 955255237 = 955255237.0 (置信度: 1.00)
+2026-06-08 21:16:59,568 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 955255237.0
+2026-06-08 21:16:59,776 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55125537 = 55125537.0 (置信度: 1.00)
+2026-06-08 21:16:59,776 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55125537.0
+2026-06-08 21:16:59,973 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 25125557 = 25125557.0 (置信度: 1.00)
+2026-06-08 21:16:59,974 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 25125557.0
+2026-06-08 21:17:00,176 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55563553 = 55563553.0 (置信度: 1.00)
+2026-06-08 21:17:00,177 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55563553.0
+2026-06-08 21:17:00,378 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 35255555 = 35255555.0 (置信度: 1.00)
+2026-06-08 21:17:00,380 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 35255555.0
+2026-06-08 21:17:00,582 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 3512528 = 3512528.0 (置信度: 1.00)
+2026-06-08 21:17:00,582 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 3512528.0
+2026-06-08 21:17:00,784 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 152538 = 152538.0 (置信度: 1.00)
+2026-06-08 21:17:00,784 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 152538.0
+2026-06-08 21:17:00,990 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 552255275 = 552255275.0 (置信度: 1.00)
+2026-06-08 21:17:00,990 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 552255275.0
+2026-06-08 21:17:01,190 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55165521778 = 55165521778.0 (置信度: 1.00)
+2026-06-08 21:17:01,191 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55165521778.0
+2026-06-08 21:17:01,396 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55255515575 = 55255515575.0 (置信度: 1.00)
+2026-06-08 21:17:01,396 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55255515575.0
+2026-06-08 21:17:01,598 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5525555556 = 5525555556.0 (置信度: 1.00)
+2026-06-08 21:17:01,599 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5525555556.0
+2026-06-08 21:17:01,801 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55252566 = 55252566.0 (置信度: 1.00)
+2026-06-08 21:17:01,802 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55252566.0
+2026-06-08 21:17:02,004 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55335552556 = 55335552556.0 (置信度: 1.00)
+2026-06-08 21:17:02,005 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55335552556.0
+2026-06-08 21:17:02,206 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 352555155552 = 352555155552.0 (置信度: 1.00)
+2026-06-08 21:17:02,208 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 352555155552.0
+2026-06-08 21:17:02,408 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5525551236 = 5525551236.0 (置信度: 1.00)
+2026-06-08 21:17:02,409 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5525551236.0
+2026-06-08 21:17:02,612 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55517217 = 55517217.0 (置信度: 1.00)
+2026-06-08 21:17:02,612 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55517217.0
+2026-06-08 21:17:02,815 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 36556 = 36556.0 (置信度: 1.00)
+2026-06-08 21:17:02,816 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 36556.0
+2026-06-08 21:17:03,018 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 656 = 656.0 (置信度: 1.00)
+2026-06-08 21:17:03,019 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 656.0
+2026-06-08 21:17:03,222 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 012156 = 12156.0 (置信度: 1.00)
+2026-06-08 21:17:03,223 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 12156.0
+2026-06-08 21:17:03,427 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 026 = 26.0 (置信度: 1.00)
+2026-06-08 21:17:03,428 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 26.0
+2026-06-08 21:17:03,631 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:17:03,632 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:17:03,834 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:17:03,835 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:17:04,025 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 586 = 586.0 (置信度: 1.00)
+2026-06-08 21:17:04,026 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 586.0
+2026-06-08 21:17:04,229 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 586 = 586.0 (置信度: 1.00)
+2026-06-08 21:17:04,229 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 586.0
+2026-06-08 21:17:04,436 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5836 = 5836.0 (置信度: 1.00)
+2026-06-08 21:17:04,437 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5836.0
+2026-06-08 21:17:04,635 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 162 = 162.0 (置信度: 1.00)
+2026-06-08 21:17:04,636 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 162.0
+2026-06-08 21:17:04,852 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 566 = 566.0 (置信度: 1.00)
+2026-06-08 21:17:04,853 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 566.0
+2026-06-08 21:17:05,057 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5585 = 5585.0 (置信度: 1.00)
+2026-06-08 21:17:05,058 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5585.0
+2026-06-08 21:17:05,276 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 586 = 586.0 (置信度: 1.00)
+2026-06-08 21:17:05,277 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 586.0
+2026-06-08 21:17:05,477 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 50255 = 50255.0 (置信度: 1.00)
+2026-06-08 21:17:05,478 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 50255.0
+2026-06-08 21:17:05,668 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 22236 = 22236.0 (置信度: 1.00)
+2026-06-08 21:17:05,669 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 22236.0
+2026-06-08 21:17:05,873 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 26226 = 26226.0 (置信度: 1.00)
+2026-06-08 21:17:05,873 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 26226.0
+2026-06-08 21:17:06,080 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 552256 = 552256.0 (置信度: 1.00)
+2026-06-08 21:17:06,081 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 552256.0
+2026-06-08 21:17:06,279 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 56256 = 56256.0 (置信度: 1.00)
+2026-06-08 21:17:06,280 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 56256.0
+2026-06-08 21:17:06,483 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 27256 = 27256.0 (置信度: 1.00)
+2026-06-08 21:17:06,484 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 27256.0
+2026-06-08 21:17:06,687 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 17236 = 17236.0 (置信度: 1.00)
+2026-06-08 21:17:06,688 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 17236.0
+2026-06-08 21:17:06,887 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 59236 = 59236.0 (置信度: 1.00)
+2026-06-08 21:17:06,888 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 59236.0
+2026-06-08 21:17:07,102 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5826 = 5826.0 (置信度: 1.00)
+2026-06-08 21:17:07,103 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5826.0
+2026-06-08 21:17:07,308 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5756 = 5756.0 (置信度: 1.00)
+2026-06-08 21:17:07,309 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5756.0
+2026-06-08 21:17:07,495 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 5726 = 5726.0 (置信度: 1.00)
+2026-06-08 21:17:07,496 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 5726.0
+2026-06-08 21:17:07,701 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 056 = 56.0 (置信度: 1.00)
+2026-06-08 21:17:07,702 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 56.0
+2026-06-08 21:17:07,903 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 056 = 56.0 (置信度: 1.00)
+2026-06-08 21:17:07,903 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 56.0
+2026-06-08 21:17:08,118 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 59226 = 59226.0 (置信度: 1.00)
+2026-06-08 21:17:08,119 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 59226.0
+2026-06-08 21:17:08,321 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 963256 = 963256.0 (置信度: 1.00)
+2026-06-08 21:17:08,322 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 963256.0
+2026-06-08 21:17:26,634 [MainThread] INFO SegmentSense.ROIFinder(main.py:373): ROI: (0,0,640,480), 候选数: 11
+2026-06-08 21:17:59,571 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 52 = 52.0 (置信度: 1.00)
+2026-06-08 21:17:59,572 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 52.0
+2026-06-08 21:18:00,386 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55 = 55.0 (置信度: 1.00)
+2026-06-08 21:18:00,387 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55.0
+2026-06-08 21:18:00,589 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55 = 55.0 (置信度: 1.00)
+2026-06-08 21:18:00,590 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55.0
+2026-06-08 21:18:00,793 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55 = 55.0 (置信度: 1.00)
+2026-06-08 21:18:00,794 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55.0
+2026-06-08 21:18:00,995 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55 = 55.0 (置信度: 1.00)
+2026-06-08 21:18:00,995 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55.0
+2026-06-08 21:18:01,199 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 52 = 52.0 (置信度: 1.00)
+2026-06-08 21:18:01,200 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 52.0
+2026-06-08 21:18:01,402 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 52 = 52.0 (置信度: 1.00)
+2026-06-08 21:18:01,402 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 52.0
+2026-06-08 21:18:01,603 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 52 = 52.0 (置信度: 1.00)
+2026-06-08 21:18:01,604 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 52.0
+2026-06-08 21:18:01,806 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55 = 55.0 (置信度: 1.00)
+2026-06-08 21:18:01,812 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55.0
+2026-06-08 21:18:02,024 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 52 = 52.0 (置信度: 1.00)
+2026-06-08 21:18:02,025 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 52.0
+2026-06-08 21:18:02,227 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55 = 55.0 (置信度: 1.00)
+2026-06-08 21:18:02,228 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55.0
+2026-06-08 21:18:02,430 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 55 = 55.0 (置信度: 1.00)
+2026-06-08 21:18:02,431 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 55.0
+2026-06-08 21:18:11,600 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 586 = 586.0 (置信度: 1.00)
+2026-06-08 21:18:11,601 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 586.0
+2026-06-08 21:18:11,805 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 506 = 506.0 (置信度: 1.00)
+2026-06-08 21:18:11,805 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 506.0
+2026-06-08 21:18:12,009 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 506 = 506.0 (置信度: 1.00)
+2026-06-08 21:18:12,009 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 506.0
+2026-06-08 21:18:12,210 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 506 = 506.0 (置信度: 1.00)
+2026-06-08 21:18:12,210 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 506.0
+2026-06-08 21:18:12,415 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:18:12,415 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:18:12,619 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:18:12,619 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:18:13,025 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:18:13,025 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:18:13,214 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:18:13,215 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:18:13,416 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:18:13,416 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:18:13,620 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:18:13,621 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:18:13,823 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:18:13,825 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:18:14,038 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:18:14,039 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:18:14,288 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:18:14,288 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-08 21:18:14,489 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 06 = 6.0 (置信度: 1.00)
+2026-06-08 21:18:14,490 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 6.0
+2026-06-21 13:46:36,466 [MainThread] INFO SegmentSense.DigitClassifier(main.py:79): 数字 0 加载完成, 生成 9 个样本
+2026-06-21 13:46:36,471 [MainThread] INFO SegmentSense.DigitClassifier(main.py:79): 数字 1 加载完成, 生成 9 个样本
+2026-06-21 13:46:36,471 [MainThread] INFO SegmentSense.DigitClassifier(main.py:79): 数字 2 加载完成, 生成 9 个样本
+2026-06-21 13:46:36,474 [MainThread] INFO SegmentSense.DigitClassifier(main.py:79): 数字 3 加载完成, 生成 9 个样本
+2026-06-21 13:46:36,474 [MainThread] INFO SegmentSense.DigitClassifier(main.py:79): 数字 4 加载完成, 生成 9 个样本
+2026-06-21 13:46:36,474 [MainThread] INFO SegmentSense.DigitClassifier(main.py:79): 数字 5 加载完成, 生成 9 个样本
+2026-06-21 13:46:36,474 [MainThread] INFO SegmentSense.DigitClassifier(main.py:79): 数字 6 加载完成, 生成 9 个样本
+2026-06-21 13:46:36,474 [MainThread] INFO SegmentSense.DigitClassifier(main.py:79): 数字 7 加载完成, 生成 9 个样本
+2026-06-21 13:46:36,477 [MainThread] INFO SegmentSense.DigitClassifier(main.py:79): 数字 8 加载完成, 生成 9 个样本
+2026-06-21 13:46:36,477 [MainThread] INFO SegmentSense.DigitClassifier(main.py:79): 数字 9 加载完成, 生成 9 个样本
+2026-06-21 13:46:36,477 [MainThread] INFO SegmentSense.DigitClassifier(main.py:92): KNN 训练完成: 90 个样本
+2026-06-21 13:46:36,816 [MainThread] INFO SegmentSense.CameraSource(camera_source.py:118): 打开摄像头 dev=0, target=640x480
+2026-06-21 13:46:37,745 [MainThread] INFO SegmentSense.CameraSource(camera_source.py:192): ✓ 摄像头: dev=0 MSMF 640x480 @30fps
+2026-06-21 13:46:37,745 [MainThread] INFO SegmentSense.MainWindow(main.py:544): 摄像头已打开
+2026-06-21 13:46:37,967 [MainThread] INFO SegmentSense.ROIFinder(main.py:373): ROI: (0,18,640,462), 候选数: 11
+2026-06-21 13:46:37,973 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:37,973 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:38,154 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:38,155 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:38,371 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:38,372 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:38,558 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:38,559 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:38,773 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:38,773 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:38,971 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:38,972 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:39,175 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:39,176 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:39,375 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:39,376 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:39,577 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:39,577 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:39,781 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:39,781 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:39,982 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:39,983 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:40,184 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:40,184 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:40,388 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:40,388 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:40,589 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:40,589 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:40,805 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:40,805 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:41,009 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:41,010 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:41,210 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:41,210 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:41,413 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 98 = 98.0 (置信度: 1.00)
+2026-06-21 13:46:41,414 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 98.0
+2026-06-21 13:46:41,613 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:41,614 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:41,811 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9882 = 9882.0 (置信度: 1.00)
+2026-06-21 13:46:41,811 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9882.0
+2026-06-21 13:46:42,021 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90857 = 90857.0 (置信度: 1.00)
+2026-06-21 13:46:42,022 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90857.0
+2026-06-21 13:46:42,222 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 905 = 905.0 (置信度: 1.00)
+2026-06-21 13:46:42,223 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 905.0
+2026-06-21 13:46:42,425 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:42,426 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:42,625 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 908525 = 908525.0 (置信度: 1.00)
+2026-06-21 13:46:42,626 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 908525.0
+2026-06-21 13:46:42,828 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 98 = 98.0 (置信度: 1.00)
+2026-06-21 13:46:42,828 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 98.0
+2026-06-21 13:46:43,032 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:43,032 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:43,237 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9082 = 9082.0 (置信度: 1.00)
+2026-06-21 13:46:43,238 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9082.0
+2026-06-21 13:46:43,440 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9082 = 9082.0 (置信度: 1.00)
+2026-06-21 13:46:43,440 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9082.0
+2026-06-21 13:46:43,644 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 98052 = 98052.0 (置信度: 1.00)
+2026-06-21 13:46:43,644 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 98052.0
+2026-06-21 13:46:43,847 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:43,848 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:44,049 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:44,050 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:44,250 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 98 = 98.0 (置信度: 1.00)
+2026-06-21 13:46:44,251 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 98.0
+2026-06-21 13:46:44,452 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 982 = 982.0 (置信度: 1.00)
+2026-06-21 13:46:44,453 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 982.0
+2026-06-21 13:46:44,655 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9882 = 9882.0 (置信度: 1.00)
+2026-06-21 13:46:44,656 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9882.0
+2026-06-21 13:46:44,857 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9082 = 9082.0 (置信度: 1.00)
+2026-06-21 13:46:44,857 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9082.0
+2026-06-21 13:46:45,061 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9082 = 9082.0 (置信度: 1.00)
+2026-06-21 13:46:45,061 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9082.0
+2026-06-21 13:46:45,262 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9082 = 9082.0 (置信度: 1.00)
+2026-06-21 13:46:45,263 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9082.0
+2026-06-21 13:46:45,482 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9082 = 9082.0 (置信度: 1.00)
+2026-06-21 13:46:45,482 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9082.0
+2026-06-21 13:46:45,686 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9082 = 9082.0 (置信度: 1.00)
+2026-06-21 13:46:45,687 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9082.0
+2026-06-21 13:46:45,888 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9882 = 9882.0 (置信度: 1.00)
+2026-06-21 13:46:45,889 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9882.0
+2026-06-21 13:46:46,104 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9882 = 9882.0 (置信度: 1.00)
+2026-06-21 13:46:46,105 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9882.0
+2026-06-21 13:46:46,305 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9882 = 9882.0 (置信度: 1.00)
+2026-06-21 13:46:46,305 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9882.0
+2026-06-21 13:46:46,511 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9882 = 9882.0 (置信度: 1.00)
+2026-06-21 13:46:46,511 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9882.0
+2026-06-21 13:46:46,710 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 99882 = 99882.0 (置信度: 1.00)
+2026-06-21 13:46:46,711 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 99882.0
+2026-06-21 13:46:46,913 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 94887 = 94887.0 (置信度: 1.00)
+2026-06-21 13:46:46,913 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 94887.0
+2026-06-21 13:46:47,115 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 998132 = 998132.0 (置信度: 1.00)
+2026-06-21 13:46:47,116 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 998132.0
+2026-06-21 13:46:47,319 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9088 = 9088.0 (置信度: 1.00)
+2026-06-21 13:46:47,319 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9088.0
+2026-06-21 13:46:47,520 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9082 = 9082.0 (置信度: 1.00)
+2026-06-21 13:46:47,520 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9082.0
+2026-06-21 13:46:47,724 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 99883 = 99883.0 (置信度: 1.00)
+2026-06-21 13:46:47,725 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 99883.0
+2026-06-21 13:46:47,926 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9882 = 9882.0 (置信度: 1.00)
+2026-06-21 13:46:47,926 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9882.0
+2026-06-21 13:46:48,127 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90852 = 90852.0 (置信度: 1.00)
+2026-06-21 13:46:48,128 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90852.0
+2026-06-21 13:46:48,334 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 902 = 902.0 (置信度: 1.00)
+2026-06-21 13:46:48,334 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 902.0
+2026-06-21 13:46:48,536 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90872 = 90872.0 (置信度: 1.00)
+2026-06-21 13:46:48,537 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90872.0
+2026-06-21 13:46:48,740 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9082 = 9082.0 (置信度: 1.00)
+2026-06-21 13:46:48,740 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9082.0
+2026-06-21 13:46:48,942 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9082 = 9082.0 (置信度: 1.00)
+2026-06-21 13:46:48,943 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9082.0
+2026-06-21 13:46:49,142 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90822 = 90822.0 (置信度: 1.00)
+2026-06-21 13:46:49,143 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90822.0
+2026-06-21 13:46:49,346 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 902 = 902.0 (置信度: 1.00)
+2026-06-21 13:46:49,347 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 902.0
+2026-06-21 13:46:49,548 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 902 = 902.0 (置信度: 1.00)
+2026-06-21 13:46:49,548 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 902.0
+2026-06-21 13:46:49,752 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 902 = 902.0 (置信度: 1.00)
+2026-06-21 13:46:49,753 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 902.0
+2026-06-21 13:46:49,953 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 902 = 902.0 (置信度: 1.00)
+2026-06-21 13:46:49,953 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 902.0
+2026-06-21 13:46:50,155 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 902 = 902.0 (置信度: 1.00)
+2026-06-21 13:46:50,155 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 902.0
+2026-06-21 13:46:50,358 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 98137 = 98137.0 (置信度: 1.00)
+2026-06-21 13:46:50,359 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 98137.0
+2026-06-21 13:46:50,563 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 98125 = 98125.0 (置信度: 1.00)
+2026-06-21 13:46:50,564 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 98125.0
+2026-06-21 13:46:50,766 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 98 = 98.0 (置信度: 1.00)
+2026-06-21 13:46:50,766 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 98.0
+2026-06-21 13:46:50,967 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:50,967 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:51,170 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 98 = 98.0 (置信度: 1.00)
+2026-06-21 13:46:51,171 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 98.0
+2026-06-21 13:46:51,371 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 98 = 98.0 (置信度: 1.00)
+2026-06-21 13:46:51,371 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 98.0
+2026-06-21 13:46:51,582 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:51,583 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:51,778 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:51,778 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:51,994 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 98 = 98.0 (置信度: 1.00)
+2026-06-21 13:46:51,994 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 98.0
+2026-06-21 13:46:52,195 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:52,196 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:52,400 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:52,400 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:52,605 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:52,605 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:52,807 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:52,808 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:53,007 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:53,007 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:53,211 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:53,212 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:53,413 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:53,413 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:53,615 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:53,616 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:53,819 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:53,819 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:54,019 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:54,020 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:54,222 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:54,222 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:54,424 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:54,425 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:54,627 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:54,627 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:54,830 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:54,830 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:55,031 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:55,032 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:55,231 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:55,232 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:55,434 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:55,435 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:55,637 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:55,638 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:55,842 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:55,842 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:56,043 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:56,044 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:56,251 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:56,251 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:56,449 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:56,449 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:56,651 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:56,652 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:56,856 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:56,857 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:57,063 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:57,064 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:57,268 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:57,269 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:57,472 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:57,472 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:57,674 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:57,674 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:57,873 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 98 = 98.0 (置信度: 1.00)
+2026-06-21 13:46:57,874 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 98.0
+2026-06-21 13:46:58,077 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9805 = 9805.0 (置信度: 1.00)
+2026-06-21 13:46:58,078 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9805.0
+2026-06-21 13:46:58,280 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90836 = 90836.0 (置信度: 1.00)
+2026-06-21 13:46:58,281 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90836.0
+2026-06-21 13:46:58,482 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:58,483 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:58,694 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:58,694 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:58,889 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:58,889 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:59,097 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:46:59,098 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:46:59,300 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 99802 = 99802.0 (置信度: 1.00)
+2026-06-21 13:46:59,300 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 99802.0
+2026-06-21 13:46:59,497 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 99882 = 99882.0 (置信度: 1.00)
+2026-06-21 13:46:59,498 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 99882.0
+2026-06-21 13:46:59,705 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 99882 = 99882.0 (置信度: 1.00)
+2026-06-21 13:46:59,705 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 99882.0
+2026-06-21 13:46:59,909 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9882 = 9882.0 (置信度: 1.00)
+2026-06-21 13:46:59,909 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9882.0
+2026-06-21 13:47:00,110 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9887 = 9887.0 (置信度: 1.00)
+2026-06-21 13:47:00,110 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9887.0
+2026-06-21 13:47:00,312 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 99882 = 99882.0 (置信度: 1.00)
+2026-06-21 13:47:00,313 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 99882.0
+2026-06-21 13:47:00,517 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9882 = 9882.0 (置信度: 1.00)
+2026-06-21 13:47:00,517 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9882.0
+2026-06-21 13:47:00,716 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9088 = 9088.0 (置信度: 1.00)
+2026-06-21 13:47:00,717 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9088.0
+2026-06-21 13:47:00,921 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9088 = 9088.0 (置信度: 1.00)
+2026-06-21 13:47:00,922 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9088.0
+2026-06-21 13:47:01,124 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9088 = 9088.0 (置信度: 1.00)
+2026-06-21 13:47:01,124 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9088.0
+2026-06-21 13:47:01,325 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9087 = 9087.0 (置信度: 1.00)
+2026-06-21 13:47:01,326 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9087.0
+2026-06-21 13:47:01,533 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9883 = 9883.0 (置信度: 1.00)
+2026-06-21 13:47:01,533 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9883.0
+2026-06-21 13:47:01,732 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9883 = 9883.0 (置信度: 1.00)
+2026-06-21 13:47:01,732 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9883.0
+2026-06-21 13:47:01,937 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9883 = 9883.0 (置信度: 1.00)
+2026-06-21 13:47:01,937 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9883.0
+2026-06-21 13:47:02,138 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9883 = 9883.0 (置信度: 1.00)
+2026-06-21 13:47:02,139 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9883.0
+2026-06-21 13:47:02,340 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 99887 = 99887.0 (置信度: 1.00)
+2026-06-21 13:47:02,340 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 99887.0
+2026-06-21 13:47:02,544 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9087 = 9087.0 (置信度: 1.00)
+2026-06-21 13:47:02,545 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9087.0
+2026-06-21 13:47:02,762 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9087 = 9087.0 (置信度: 1.00)
+2026-06-21 13:47:02,763 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9087.0
+2026-06-21 13:47:02,963 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90016 = 90016.0 (置信度: 1.00)
+2026-06-21 13:47:02,964 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90016.0
+2026-06-21 13:47:03,165 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9887 = 9887.0 (置信度: 1.00)
+2026-06-21 13:47:03,166 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9887.0
+2026-06-21 13:47:03,367 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9887 = 9887.0 (置信度: 1.00)
+2026-06-21 13:47:03,367 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9887.0
+2026-06-21 13:47:03,569 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9887 = 9887.0 (置信度: 1.00)
+2026-06-21 13:47:03,570 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9887.0
+2026-06-21 13:47:03,772 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 98824 = 98824.0 (置信度: 1.00)
+2026-06-21 13:47:03,773 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 98824.0
+2026-06-21 13:47:03,977 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9087 = 9087.0 (置信度: 1.00)
+2026-06-21 13:47:03,978 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9087.0
+2026-06-21 13:47:04,181 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 98857 = 98857.0 (置信度: 1.00)
+2026-06-21 13:47:04,182 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 98857.0
+2026-06-21 13:47:04,386 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 99887 = 99887.0 (置信度: 1.00)
+2026-06-21 13:47:04,386 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 99887.0
+2026-06-21 13:47:04,576 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9883 = 9883.0 (置信度: 1.00)
+2026-06-21 13:47:04,576 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9883.0
+2026-06-21 13:47:04,790 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9885 = 9885.0 (置信度: 1.00)
+2026-06-21 13:47:04,791 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9885.0
+2026-06-21 13:47:04,995 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 9885 = 9885.0 (置信度: 1.00)
+2026-06-21 13:47:04,995 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 9885.0
+2026-06-21 13:47:05,196 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:47:05,196 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:47:05,387 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 98 = 98.0 (置信度: 1.00)
+2026-06-21 13:47:05,387 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 98.0
+2026-06-21 13:47:05,596 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:47:05,596 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:47:05,798 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:47:05,799 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:47:05,999 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:47:06,000 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:47:06,202 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:47:06,202 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:47:06,401 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:47:06,402 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:47:06,613 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:47:06,614 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:47:06,809 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:47:06,810 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:47:07,023 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:47:07,023 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:47:07,217 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:47:07,218 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:47:07,427 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:47:07,427 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:47:07,627 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:47:07,627 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:47:07,825 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:47:07,826 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:47:08,032 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:47:08,033 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:47:08,233 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:47:08,233 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:47:08,637 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:47:08,637 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:47:08,843 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:47:08,844 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:47:09,042 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:47:09,043 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0
+2026-06-21 13:47:09,250 [MainThread] DEBUG SegmentSense.DigitRecognizer(main.py:214): 识别: 90 = 90.0 (置信度: 1.00)
+2026-06-21 13:47:09,252 [MainThread] DEBUG SegmentSense.MainWindow(main.py:578): 识别值: 90.0

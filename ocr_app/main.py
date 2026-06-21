@@ -271,6 +271,7 @@ class ROIFinder:
         self._retry_counter = 0
 
     def find(self, frame: np.ndarray) -> Optional[tuple]:
+        """检测ROI区域 - 优化版"""
         if self._roi is not None:
             self._retry_counter += 1
             # 每 300 帧重新检测一次（约60秒）
@@ -280,42 +281,98 @@ class ROIFinder:
 
         h, w = frame.shape[:2]
         hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
-
-        for s, v in [(30, 30), (40, 40)]:
-            m1 = cv2.inRange(hsv, np.array([0, s, v]), np.array([10, 255, 255]))
-            m2 = cv2.inRange(hsv, np.array([165, s, v]), np.array([180, 255, 255]))
+        
+        all_candidates = []
+        
+        # 尝试更多HSV范围组合
+        hsv_configs = [
+            (0, 10, 30, 30),
+            (0, 10, 40, 40),
+            (0, 10, 50, 50),
+            (0, 15, 30, 30),
+            (0, 15, 40, 40),
+            (0, 20, 30, 30),
+        ]
+        
+        for h_min, h_max, s_min, v_min in hsv_configs:
+            m1 = cv2.inRange(hsv, np.array([h_min, s_min, v_min]), np.array([h_max, 255, 255]))
+            m2 = cv2.inRange(hsv, np.array([165, s_min, v_min]), np.array([180, 255, 255]))
             mask = cv2.bitwise_or(m1, m2)
 
-            for ksize in [(11, 11), (15, 15)]:
+            # 增加更多形态学核尺寸
+            for ksize in [(7, 7), (11, 11), (15, 15), (21, 21), (31, 31)]:
                 kernel = cv2.getStructuringElement(cv2.MORPH_RECT, ksize)
                 closed = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel)
-                cnts, _ = cv2.findContours(closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-                if cnts:
-                    cnts = list(cnts)
-                    cnts.sort(key=cv2.contourArea, reverse=True)
-                    valid = []
-                    for c in cnts[:5]:
-                        area = cv2.contourArea(c)
-                        bx, by, bw, bh = cv2.boundingRect(c)
-                        if area < 50 or bw > bh * 5 or bh > bw * 5:
-                            continue
-                        valid.append(c)
-                    if valid:
-                        ref_y = cv2.boundingRect(valid[0])[1]
-                        close = [c for c in valid if abs(cv2.boundingRect(c)[1] - ref_y) < h // 3]
-                        if not close:
-                            close = valid[:1]
-                        pts = np.vstack(close)
-                        bx, by, bw, bh = cv2.boundingRect(pts)
-                        px, py = int(bw * 0.15), int(bh * 0.20)
-                        fx = max(0, bx - px)
-                        fy = max(0, by - py)
-                        fw = min(w - fx, bw + px * 2)
-                        fh = min(h - fy, bh + py * 2)
-                        self._roi = (fx, fy, fw, fh)
-                        self._log.info("ROI: (%d,%d,%d,%d)", fx, fy, fw, fh)
-                        self._retry_counter = 0
-                        return self._roi
+                
+                # 开运算去噪
+                opened = cv2.morphologyEx(closed, cv2.MORPH_OPEN,
+                                         cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3)))
+                
+                cnts, _ = cv2.findContours(opened, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+                
+                for c in cnts:
+                    area = cv2.contourArea(c)
+                    bx, by, bw, bh = cv2.boundingRect(c)
+                    
+                    # 放宽过滤条件
+                    if area < max(h * w * 0.0003, 20):  # 降低面积阈值
+                        continue
+                    
+                    aspect = bw / max(bh, 1)
+                    if aspect < 0.15 or aspect > 8.0:  # 放宽宽高比
+                        continue
+                    
+                    # 过滤贴边
+                    if bx < 2 or by < 2 or bx + bw > w - 2 or by + bh > h - 2:
+                        continue
+                    
+                    all_candidates.append((area, bx, by, bw, bh))
+        
+        if not all_candidates:
+            return self._roi
+        
+        # 按面积排序
+        all_candidates.sort(key=lambda c: c[0], reverse=True)
+        
+        # 去重
+        seen = set()
+        valid_regions = []
+        
+        for area, bx, by, bw, bh in all_candidates[:30]:  # 取前30个
+            key = (bx // 15, by // 15, bw // 15, bh // 15)
+            if key in seen:
+                continue
+            seen.add(key)
+            valid_regions.append((bx, by, bw, bh))
+            
+            if len(valid_regions) >= 15:
+                break
+        
+        if not valid_regions:
+            return self._roi
+        
+        # 合并所有候选区域
+        min_x = min(r[0] for r in valid_regions)
+        min_y = min(r[1] for r in valid_regions)
+        max_x = max(r[0] + r[2] for r in valid_regions)
+        max_y = max(r[1] + r[3] for r in valid_regions)
+        
+        merged_w = max_x - min_x
+        merged_h = max_y - min_y
+        
+        # 增加边界扩展
+        px = int(merged_w * 0.25)
+        py = int(merged_h * 0.30)
+        
+        fx = max(0, min_x - px)
+        fy = max(0, min_y - py)
+        fw = min(w - fx, merged_w + px * 2)
+        fh = min(h - fy, merged_h + py * 2)
+        
+        self._roi = (fx, fy, fw, fh)
+        self._log.info("ROI: (%d,%d,%d,%d), 候选数: %d", fx, fy, fw, fh, len(valid_regions))
+        self._retry_counter = 0
+        
         return self._roi
 
     def reset(self):

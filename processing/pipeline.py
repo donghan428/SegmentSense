@@ -1,15 +1,20 @@
-"""图像处理流水线 V2 — 集成自动ROI跟踪、增强、识别
+"""图像处理流水线 V4 — 图像质量门控 + 形态学修复 + 格式校验
 
 处理流程:
-  帧输入 → 自动 ROI 检测/跟踪 → 红色增强 → 抗频闪 →
-  7段码识别 V2 → 峰值检测(升-降沿) → 结果
+   帧输入 → 清晰度评估 → 红色增强 → 形态学修复 → 抗频闪 → 7段码识别 → 格式校验 → 结果
+
+设计原则:
+   - ROI 用颜色定位一次后锁定, 识别过程不做跟踪
+   - 所有 CPU 算力用于识别, 不浪费在 ROI 跟踪上
+   - process_frame 是纯识别路径, 无 ROI 搜索开销
+   - 模糊帧跳过, 减少无效识别
 """
 
+import re
 import cv2
 import numpy as np
 from typing import Optional
 from dataclasses import dataclass
-from collections import deque
 from utils.logger import get_logger
 
 from .red_enhance import RedEnhancer
@@ -26,20 +31,7 @@ class RecognitionResult:
 
 
 class ImagePipeline:
-    """图像处理流水线 V2
-
-    功能:
-    - 自动 ROI 跟踪 (每帧检测，定时全局重搜索)
-    - 红色增强 (HSV 红色掩膜 + CLAHE)
-    - 抗频闪 (多帧最大值合成)
-    - 7 段码识别 V2 (多策略二值化 + 模糊匹配 + 时序投票)
-    - 峰值检测 (升-降沿触发)
-    """
-
-    # 峰值检测状态
-    STATE_WAITING = 0       # 等待开始
-    STATE_RISING = 1        # 数值上升中
-    STATE_PEAKED = 2        # 已捕获峰值，等待确认
+    """图像处理流水线 V4 — 锁定ROI → 质量门控 → 形态学修复 → 格式校验"""
 
     def __init__(self, config: dict = None):
         self._log = get_logger("ImagePipeline")
@@ -49,7 +41,6 @@ class ImagePipeline:
             config = ConfigManager().get_all()
 
         ocr_cfg = config.get("ocr", {})
-        peak_cfg = config.get("peak_detection", {})
 
         self.enhancer = RedEnhancer(
             hsv_lower1=ocr_cfg.get("red_hsv_lower1", [0, 50, 50]),
@@ -67,179 +58,243 @@ class ImagePipeline:
             temporal_buffer=5,
         )
 
-        # 导入 ROIFinder (为了性能，lazy import)
         from .roi_finder import ROIFinder
         self.roi_finder = ROIFinder()
-        
-        # 固定 ROI（一旦设置，process_frame 直接使用，不再调用 roi_finder.find）
+
+        # 固定 ROI
         self._fixed_roi = None
 
-        # ---------- 峰值检测状态 ----------
-        self._peak_state = self.STATE_WAITING
-        self._values = deque(maxlen=30)          # 数值历史 (升序时间轴)
-        self._peak_candidate = 0.0               # 当前峰值候选
-        self._locked_peak = None                 # 最终锁定的峰值
-        self._locked_ts = None                   # 锁定时间戳
-        self._lock_cooldown = 1.0                # 锁定后冷却期(秒)
-        self._max_rise_frames = 30               # 最长上升帧数
-        self._rise_count = 0
-        self._min_valid_torque = peak_cfg.get("min_valid_torque", 5.0)
-        self._decline_threshold = peak_cfg.get("decline_ratio", 0.97)  # 下降比例触发
-
-        # 识别统计
         self._consecutive_failures = 0
 
+        # 清晰度阈值 (拉普拉斯方差)
+        self._clarity_threshold = ocr_cfg.get("clarity_threshold", 50)
+
+        # 预期输出格式: 两位整数 + 小数点 + 一位小数 (XX.X)
+        self._expected_pattern = re.compile(r"^\d{2}\.\d$")
+
     # ============================================================
-    # 主入口
+    # 主入口 — 纯识别路径
     # ============================================================
     def process_frame(self, frame: np.ndarray,
-                      timestamp: float = 0.0) -> tuple:
-        """处理单帧
+                      timestamp: float = 0.0) -> RecognitionResult:
+        """处理单帧 — 质量门控 + 形态学修复 + 识别 + 格式校验
 
         Args:
             frame: BGR 原始帧
             timestamp: 当前时间戳
 
         Returns:
-            (RecognitionResult, 峰值事件dict 或 None)
-            峰值事件: {"type": "rising"/"peak_locked"/"reset",
-                       "value": float, "timestamp": float}
+            RecognitionResult
         """
         if frame is None or frame.size == 0:
-            return RecognitionResult(None, 0.0, "none", ""), None
+            return RecognitionResult(None, 0.0, "none", "")
 
-        # ---- 1. 获取 ROI（优先使用固定ROI，否则自动检测） ----
-        if self._fixed_roi is not None:
-            roi = self._fixed_roi
-        else:
-            roi = self.roi_finder.find(frame)
+        # 使用固定 ROI（必须在外部先设置）
+        roi = self._fixed_roi
         if roi is None:
-            return RecognitionResult(None, 0.0, "none", ""), None
+            return RecognitionResult(None, 0.0, "none", "")
 
         x, y, w, h = roi
         roi_frame = frame[y:y + h, x:x + w]
         if roi_frame.size == 0:
-            return RecognitionResult(None, 0.0, "none", ""), None
+            return RecognitionResult(None, 0.0, "none", "")
 
-        # ---- 2. 红色增强 ----
+        # 清晰度评估: 跳过模糊帧
+        if not self._is_sharp(roi_frame):
+            self._consecutive_failures += 1
+            return RecognitionResult(None, 0.0, "blurry", "")
+
+        # 红色增强
         enhanced_gray = self.enhancer.process(roi_frame)
 
-        # ---- 3. 抗频闪 ----
+        # 形态学修复: 去噪 + 补断点 + 分离粘连
+        enhanced_gray = self._morphological_cleanup(enhanced_gray)
+
+        # 抗频闪
         fused = self.anti_flicker.process(enhanced_gray)
 
-        # ---- 4. 自动校准 ----
+        # 自动校准
         self.seven_segment.calibrate(fused)
 
-        # ---- 5. 识别 ----
+        # 识别
         decode = self.seven_segment.decode(fused)
 
-        if decode.value is not None:
-            self._consecutive_failures = 0
-            result = RecognitionResult(
-                decode.value, decode.confidence,
-                "seven_segment", decode.raw_text)
-
-            # ---- 6. 峰值检测 ----
-            event = self._peak_detect(decode.value, timestamp)
-            return result, event
-        else:
+        if decode.value is None:
             self._consecutive_failures += 1
-            return RecognitionResult(None, 0.0, "seven_segment", ""), None
+            return RecognitionResult(None, 0.0, "seven_segment", "")
+
+        # 格式校验
+        raw_text = decode.raw_text
+        value_str = self._validate_format(decode)
+        if value_str is None:
+            self._log.debug("格式校验失败: raw=%s", raw_text)
+            self._consecutive_failures += 1
+            return RecognitionResult(None, 0.0, "format_error", raw_text)
+
+        self._consecutive_failures = 0
+        return RecognitionResult(
+            float(value_str), decode.confidence,
+            "seven_segment", raw_text)
 
     # ============================================================
-    # 峰值检测 (升-降沿)
+    # 清晰度评估
     # ============================================================
-    def _peak_detect(self, value: float, timestamp: float) -> Optional[dict]:
-        """升-降沿峰值检测
+    def _is_sharp(self, gray: np.ndarray) -> bool:
+        """用拉普拉斯方差评估图像清晰度, 模糊帧跳过"""
+        if gray is None or gray.size == 0:
+            return False
+        if len(gray.shape) == 3:
+            gray = cv2.cvtColor(gray, cv2.COLOR_BGR2GRAY)
+        laplacian_var = cv2.Laplacian(gray, cv2.CV_64F).var()
+        return laplacian_var >= self._clarity_threshold
 
-        算法:
-        - STATE_WAITING: 值 > min_valid 后进入 RISING
-        - STATE_RISING:  跟踪最大值, 值下降 > 阈值 或 超时后锁定
-        - 锁定后产生 peak_locked 事件
+    # ============================================================
+    # 图像修复: 形态学去噪 + 补断点 + 分离小数点粘连 + 去光晕
+    # ============================================================
+    def _morphological_cleanup(self, gray: np.ndarray) -> np.ndarray:
+        """完整形态学修复流程
+
+        1. OTSU 二值化（前景=白色, 背景=黑色）
+        2. 开运算去孤立噪点
+        3. 闭运算补笔画内部断点
+        4. 垂直开运算切断小数点与数字的粘连 (7.→7 .)
+        5. 腐蚀缩小光晕膨胀的笔画
+        6. 轮廓筛选去大块文字/按钮残留
+        7. 恢复灰度信息
         """
-        self._values.append((value, timestamp))
+        if gray is None or gray.size == 0:
+            return gray
 
-        # 事件返回值
-        event = None
+        _, binary = cv2.threshold(gray, 0, 255,
+                                  cv2.THRESH_BINARY | cv2.THRESH_OTSU)
 
-        if self._peak_state == self.STATE_WAITING:
-            # 等待扭矩上升到有效值
-            if value >= self._min_valid_torque:
-                self._peak_state = self.STATE_RISING
-                self._peak_candidate = value
-                self._rise_count = 0
-                event = {"type": "rising", "value": value,
-                         "timestamp": timestamp}
+        # 取前景 (数字为亮色)
+        if np.mean(binary > 0) > 0.5:
+            fg = binary
+        else:
+            fg = 255 - binary
 
-        elif self._peak_state == self.STATE_RISING:
-            self._rise_count += 1
+        h, w = fg.shape
 
-            # 更新峰值候选
-            if value > self._peak_candidate:
-                self._peak_candidate = value
-                self._rise_count = 0  # 重置上升计时
+        # 1. 开运算去孤立噪点
+        kernel_open = cv2.getStructuringElement(cv2.MORPH_RECT, (2, 2))
+        fg = cv2.morphologyEx(fg, cv2.MORPH_OPEN, kernel_open)
 
-            # 检查下降条件:
-            # 条件1: 当前值比峰值下降超过阈值
-            # 条件2: 上升超时 (即使没下降也强制锁定)
-            declined = (self._peak_candidate > self._min_valid_torque and
-                        value < self._peak_candidate * self._decline_threshold)
-            timeout = self._rise_count > self._max_rise_frames
+        # 2. 闭运算补笔画断点
+        kernel_close = cv2.getStructuringElement(cv2.MORPH_RECT, (2, 2))
+        fg = cv2.morphologyEx(fg, cv2.MORPH_CLOSE, kernel_close)
 
-            if (declined or timeout) and self._peak_candidate >= self._min_valid_torque:
-                # 锁定峰值!
-                self._peak_state = self.STATE_PEAKED
-                self._locked_peak = self._peak_candidate
-                self._locked_ts = timestamp
-                event = {"type": "peak_locked",
-                         "value": self._peak_candidate,
-                         "timestamp": timestamp}
+        # 3. 垂直开运算: 切断小数点与数字的水平粘连 (7. → 7 + .)
+        #    小数点通常在数字右下角, 用细高核断开横向连接
+        kernel_v = cv2.getStructuringElement(cv2.MORPH_RECT, (1, 5))
+        fg = cv2.morphologyEx(fg, cv2.MORPH_OPEN, kernel_v)
 
-        # 如果已锁定, 返回峰值但不改变状态(由外部调用 reset_peak 重置)
-        elif self._peak_state == self.STATE_PEAKED:
-            pass  # 等待外部重置
+        # 4. 腐蚀去除红色光晕 (缩小笔画到正常宽度)
+        kernel_erode = cv2.getStructuringElement(cv2.MORPH_RECT, (2, 2))
+        fg = cv2.erode(fg, kernel_erode, iterations=1)
 
-        return event
+        # 5. 膨胀恢复笔画 (但不回到光晕宽度)
+        fg = cv2.dilate(fg, kernel_erode, iterations=1)
+
+        # 6. 轮廓筛选: 面积/宽高比过滤噪点
+        num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(
+            fg, connectivity=8)
+
+        mask = np.zeros_like(fg)
+        for i in range(1, num_labels):
+            x, y, cw, ch, area = stats[i]
+            if area < max(h * w * 0.001, 15):
+                continue
+            if area > h * w * 0.8:
+                continue
+            if cw < 2 or ch < 4:
+                continue
+            if cw > w * 0.7 or ch > h * 0.95:
+                continue
+            aspect = cw / max(ch, 1)
+            if aspect < 0.15 or aspect > 2.5:
+                continue
+            component = (labels == i).astype(np.uint8) * 255
+            mask = cv2.bitwise_or(mask, component)
+
+        # 7. 保留原始灰度信息
+        result = cv2.bitwise_and(gray, gray, mask=mask)
+        return result
 
     # ============================================================
-    # 公共接口
+    # 格式校验: 强制输出 XX.X 格式
     # ============================================================
-    def auto_find_roi(self, frame: np.ndarray) -> Optional[tuple]:
-        """强制全局搜索 ROI"""
-        return self.roi_finder.find(frame, force_global=True)
+    def _validate_format(self, decode) -> Optional[str]:
+        """校验识别结果是否符合预期格式 (两位整数 + 小数点 + 一位小数)
+
+        如果 digits 是 3 位, 尝试在中间插入小数点
+        如果 digits 是 4 位, 尝试在倒数第二位前插入小数点
+        如果都不匹配, 返回 None
+        """
+        digits = decode.digits
+        if len(digits) < 2:
+            return None
+
+        # 构造候选数值字符串
+        values = [str(d.value) if d.value >= 0 else "?" for d in digits]
+        if "?" in values:
+            return None
+
+        raw = "".join(values)
+
+        candidates = []
+        if len(raw) == 3:
+            # XX.X → 第 2 位后加小数点
+            candidates.append(raw[:2] + "." + raw[2:])
+        elif len(raw) == 4:
+            # X.XX 或 XX.X
+            candidates.append(raw[:1] + "." + raw[1:])
+            candidates.append(raw[:2] + "." + raw[2:])
+        else:
+            candidates.append(raw)
+
+        for c in candidates:
+            if self._expected_pattern.match(c):
+                return c
+
+        # 最后尝试: 如果小数点在 decode 中已定位
+        if decode.decimal_pos > 0 and decode.decimal_pos < len(raw):
+            formatted = (raw[:-decode.decimal_pos] + "." +
+                         raw[-decode.decimal_pos:])
+            if self._expected_pattern.match(formatted):
+                return formatted
+
+        return None
+
+    # ============================================================
+    # ROI 控制 — 定位一次, 锁定使用
+    # ============================================================
+    def set_roi(self, roi: tuple):
+        """设置并锁定 ROI（识别过程中不再改变）"""
+        self._fixed_roi = roi
+        self._log.info("ROI 已锁定: %s", roi)
 
     def get_roi(self) -> Optional[tuple]:
-        return self.roi_finder.get_roi()
-
-    def set_roi(self, roi: tuple):
-        """设置固定 ROI（process_frame 直接使用，不再自动检测）"""
-        self._fixed_roi = roi
+        return self._fixed_roi
 
     def is_roi_ready(self) -> bool:
-        return self._fixed_roi is not None or self.roi_finder.get_roi() is not None
-    
+        return self._fixed_roi is not None
+
     def clear_fixed_roi(self):
-        """清除固定 ROI，恢复自动检测"""
+        """清除固定 ROI, 允许重新检测"""
         self._fixed_roi = None
+        self._log.info("固定 ROI 已清除")
 
-    def reset_peak(self):
-        """重置峰值检测状态 (在每次峰值锁定后调用)"""
-        self._peak_state = self.STATE_WAITING
-        self._peak_candidate = 0.0
-        self._locked_peak = None
-        self._locked_ts = None
-        self._rise_count = 0
-        self._values.clear()
+    def auto_find_roi(self, frame: np.ndarray) -> Optional[tuple]:
+        """用红色掩膜自动定位 ROI, 找到后自动锁定"""
+        roi = self.roi_finder.find(frame)
+        if roi:
+            self.set_roi(roi)
+        return roi
 
-    def get_peak_state(self) -> int:
-        return self._peak_state
-
-    def get_peak_candidate(self) -> float:
-        return self._peak_candidate
-
-    def get_locked_peak(self) -> Optional[float]:
-        return self._locked_peak
-
+    # ============================================================
+    # 重置
+    # ============================================================
     def get_consecutive_failures(self) -> int:
         return self._consecutive_failures
 
@@ -247,9 +302,7 @@ class ImagePipeline:
         self.anti_flicker.reset()
 
     def reset_all(self):
-        """完全重置 (新测试)"""
-        self.reset_peak()
+        """完全重置 (新测试前调用) — 保留固定 ROI"""
         self.reset_anti_flicker()
-        self.roi_finder.reset()
         self.seven_segment.reset_temporal()
         self._consecutive_failures = 0

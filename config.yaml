@@ -15,7 +15,7 @@ frame_source:
     width: 640
   type: camera
   video_loop: true
-  video_path: data/test_calibration.mp4
+  video_path: C:/Users/THINK/Desktop/0e67a58eaecf95528c01f77e98ff79b3.mp4
 ocr:
   antiflicker_frames: 4
   binary_threshold: 0
@@ -52,10 +52,10 @@ roi:
   auto_retry_interval: 2.0
   display_overlay: true
   manual_rect:
-  - 168
-  - 82
-  - 465
-  - 235
+  - 223
+  - 60
+  - 308
+  - 170
   mode: auto
 save:
   database_path: data/database.db

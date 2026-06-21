@@ -152,7 +152,7 @@ def run_cli(args):
             break
 
         frame_count += 1
-        result, _ = pipeline.process_frame(frame)
+        result = pipeline.process_frame(frame)
         timestamp = time.time()
 
         detection = detector.feed(result.torque, timestamp)

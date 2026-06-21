@@ -212,12 +212,14 @@ class PeakDetector:
         )
 
     def _is_rising(self) -> bool:
-        """检查是否在上升趋势（连续 N 帧递增）"""
+        """检查是否在上升趋势（连续 N 帧递增，相对阈值适应不同量程）"""
         if len(self.history) < 3:
             return False
         recent = list(self.history)[-3:]
-        return (recent[2] - recent[1] > self.noise_threshold and
-                recent[1] - recent[0] > self.noise_threshold)
+        base = max(abs(recent[0]), 0.1)
+        threshold = max(self.noise_threshold, base * 0.02)
+        return (recent[2] - recent[1] > threshold and
+                recent[1] - recent[0] > threshold)
 
     def _is_falling(self, current: float) -> bool:
         """检查是否在下降（当前值 < 峰值的阈值）"""

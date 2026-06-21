@@ -1,26 +1,24 @@
-"""7 段码解码器 V3 — 连通域分割 + 自适应段码检测 + 强容错匹配
+"""7段码解码器 V6 — 投影切分 + 右对齐扩展 + 段码检测
 
-核心改进:
-1. 连通域分析 (CCA) 直接提取每个数字区域 → 彻底解决字符粘连/断裂
-2. 自适应的段码检测区域：根据每个字符的实际尺寸精确计算 7 段位置
-3. 改进的模糊匹配：汉明距离 ≤2 + 加权置信度
-4. 多帧时序投票抗闪烁（剔除离群值 + 众数判定）
-5. 自适应二值化（OTSU / 自适应 / 均值 自动择优）
-6. 小数点检测基于连通域尺寸和位置分析
+核心算法:
+1. OTSU 二值化 (单策略, 不用多策略评分)
+2. 垂直投影切分数字 (主), CCA 聚类 (后备)
+3. 右边界对齐扩展至完整数字宽度, 保留段相对位置
+4. 固定相对坐标区段码检测 (7个预设区域)
+5. 模板匹配 (NCC) 后备, 段码模糊时使用
+6. 自适应当前数字亮度的段阈值
 """
 
 import cv2
 import numpy as np
 from collections import deque, Counter
 from dataclasses import dataclass
+from statistics import median
 from typing import Optional
 from utils.logger import get_logger
 
+SEGMENT_NAMES = ['a', 'b', 'c', 'd', 'e', 'f', 'g']
 
-# ============================================================
-# 7 段码 → 数字映射表
-# 顺序: [a上横, b右上竖, c右下竖, d下横, e左下竖, f左上竖, g中横]
-# ============================================================
 SEGMENT_MAP: dict[tuple, int] = {
     (1, 1, 1, 1, 1, 1, 0): 0,
     (0, 1, 1, 0, 0, 0, 0): 1,
@@ -34,18 +32,54 @@ SEGMENT_MAP: dict[tuple, int] = {
     (1, 1, 1, 1, 0, 1, 1): 9,
 }
 
-# 7 段检测区域的相对坐标 (相对于字符宽高)
-# 每个段用 (x_rel, y_rel, w_rel, h_rel) 表示
-SEGMENT_DEFS = {
-    'a': (0.15, 0.02, 0.70, 0.18),   # 上横
-    'b': (0.80, 0.02, 0.18, 0.46),   # 右上竖
-    'c': (0.80, 0.54, 0.18, 0.44),   # 右下竖
-    'd': (0.15, 0.80, 0.70, 0.18),   # 下横
-    'e': (0.02, 0.54, 0.18, 0.44),   # 左下竖
-    'f': (0.02, 0.02, 0.18, 0.46),   # 左上竖
-    'g': (0.15, 0.44, 0.70, 0.12),   # 中横
+# 7段码相对坐标区域 (0-1相对坐标)
+# 每个区域必须紧缩在段内部, 不覆盖相邻段, 同时保留足够覆盖面积
+SEGMENT_ZONES = {
+    'a': (0.30, 0.07, 0.40, 0.11),
+    'b': (0.80, 0.08, 0.13, 0.34),
+    'c': (0.80, 0.58, 0.13, 0.34),
+    'd': (0.30, 0.82, 0.40, 0.11),
+    'e': (0.07, 0.58, 0.13, 0.34),
+    'f': (0.07, 0.08, 0.13, 0.34),
+    'g': (0.30, 0.46, 0.40, 0.08),
 }
-SEGMENT_NAMES = ['a', 'b', 'c', 'd', 'e', 'f', 'g']
+
+# 模板生成区域 (更厚实的段, 贴近真实七段数码管比例)
+TEMPLATE_ZONES = {
+    'a': (0.20, 0.05, 0.60, 0.15),
+    'b': (0.78, 0.05, 0.17, 0.40),
+    'c': (0.78, 0.55, 0.17, 0.40),
+    'd': (0.20, 0.80, 0.60, 0.15),
+    'e': (0.05, 0.55, 0.17, 0.40),
+    'f': (0.05, 0.05, 0.17, 0.40),
+    'g': (0.22, 0.45, 0.56, 0.10),
+}
+
+_STD_H = 40
+_STD_W = 24
+
+_template_cache = {}
+
+
+def _generate_templates() -> dict:
+    """生成0-9的合成7段码模板 (40x24)"""
+    if _template_cache:
+        return _template_cache
+
+    for pattern, digit in SEGMENT_MAP.items():
+        img = np.zeros((_STD_H, _STD_W), dtype=np.uint8)
+        for (name, state), (rx, ry, rw, rh) in zip(
+                zip(SEGMENT_NAMES, pattern), TEMPLATE_ZONES.values()):
+            if state == 0:
+                continue
+            sx = max(0, int(_STD_W * rx))
+            sy = max(0, int(_STD_H * ry))
+            ex = min(_STD_W, int(_STD_W * (rx + rw)))
+            ey = min(_STD_H, int(_STD_H * (ry + rh)))
+            img[sy:ey, sx:ex] = 255
+        _template_cache[digit] = img
+
+    return _template_cache
 
 
 def hamming_dist(a: tuple, b: tuple) -> int:
@@ -53,7 +87,6 @@ def hamming_dist(a: tuple, b: tuple) -> int:
 
 
 def fuzzy_match(segments: tuple) -> list[tuple]:
-    """汉明距离 ≤2 的模糊匹配"""
     candidates = []
     for pat, digit in SEGMENT_MAP.items():
         d = hamming_dist(segments, pat)
@@ -81,7 +114,7 @@ class DecodeResult:
 
 
 class SevenSegmentDecoder:
-    """7 段数码管解码器 V3 — 连通域分割 + 自适应段码检测"""
+    """7段数码管解码器 V6 — 投影切分 + 右对齐扩展 + 段码检测"""
 
     def __init__(self, segment_threshold: float = 0.30,
                  temporal_buffer: int = 5):
@@ -89,6 +122,7 @@ class SevenSegmentDecoder:
         self._log = get_logger("SevenSegmentDecoder")
         self._temporal_buf = deque(maxlen=temporal_buffer)
         self._calibrated_thresh = None
+        self._templates = _generate_templates()
 
     # ---------------------------------------------------------------
     # 主入口
@@ -97,295 +131,420 @@ class SevenSegmentDecoder:
         if gray_roi is None or gray_roi.size == 0:
             return DecodeResult(None, 0.0, [], 0, "")
 
-        # 1. 二值化
-        binary = self._best_binarize(gray_roi)
+        binary = self._binarize(gray_roi)
         if binary is None:
             return DecodeResult(None, 0.0, [], 0, "")
 
-        # 2. 连通域提取每个数字字符
-        char_images = self._extract_chars_cca(binary)
-        if len(char_images) < 2:
-            return DecodeResult(None, 0.0, [], 0, "")
-
-        # 3. 识别每个字符
-        digits: list[DigitResult] = []
-        for img in char_images:
-            d = self._decode_digit(img)
-            digits.append(d)
-
+        digits = self._extract_digits(binary)
         if len(digits) < 2:
-            return DecodeResult(None, 0.0, [], 0, "")
+            self._log.debug("提取到 %d 个数字 (需要>=2)", len(digits))
+            return DecodeResult(None, 0.0, digits, 0, "")
 
-        # 4. 小数点检测
-        decimal_pos = self._detect_decimal_point(gray_roi, binary,
-                                                  char_images)
+        decimal_pos = self._detect_decimal_point(gray_roi, binary, len(digits))
 
-        # 5. 组装 + 时序投票
         return self._assemble_value(digits, decimal_pos)
 
     # ---------------------------------------------------------------
-    # 二值化
+    # 二值化 (单策略: OTSU)
     # ---------------------------------------------------------------
-    def _best_binarize(self, gray: np.ndarray) -> Optional[np.ndarray]:
-        """多策略二值化择优 - 改进版"""
-        candidates = []
-
-        # OTSU
+    def _binarize(self, gray: np.ndarray) -> Optional[np.ndarray]:
+        if gray is None or gray.size == 0:
+            return None
         try:
-            _, otsu = cv2.threshold(gray, 0, 255,
-                                    cv2.THRESH_BINARY | cv2.THRESH_OTSU)
-            candidates.append(self._rate_binary(otsu))
+            _, binary = cv2.threshold(gray, 0, 255,
+                                      cv2.THRESH_BINARY | cv2.THRESH_OTSU)
         except Exception:
-            pass
+            return None
 
-        # 自适应高斯（多种参数）
-        for block_size in [15, 25, 35]:
+        # OTSU 结果评估: 前景占比过低或过高时, 用自适应阈值回退
+        fg_ratio = np.mean(binary > 0)
+        if fg_ratio < 0.05 or fg_ratio > 0.80:
             try:
-                adapt = cv2.adaptiveThreshold(
+                binary = cv2.adaptiveThreshold(
                     gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
-                    cv2.THRESH_BINARY, block_size, 4)
-                candidates.append(self._rate_binary(adapt))
+                    cv2.THRESH_BINARY, 15, 3)
             except Exception:
                 pass
 
-        # 均值
-        try:
-            m = np.mean(gray)
-            for factor in [0.75, 0.85, 0.95]:
-                _, mean_bin = cv2.threshold(
-                    gray, max(30, m * factor), 255, cv2.THRESH_BINARY)
-                candidates.append(self._rate_binary(mean_bin))
-        except Exception:
-            pass
-
-        if not candidates:
-            return None
-
-        candidates.sort(key=lambda x: x[1], reverse=True)
-        binary = candidates[0][0]
-
-        # 形态学清理 - 改进版
-        kernel_small = cv2.getStructuringElement(cv2.MORPH_RECT, (2, 2))
-        binary = cv2.morphologyEx(binary, cv2.MORPH_OPEN, kernel_small)
-        
-        # 轻度闭运算连接断裂的段
-        kernel_close = cv2.getStructuringElement(cv2.MORPH_RECT, (3, 1))
-        binary = cv2.morphologyEx(binary, cv2.MORPH_CLOSE, kernel_close)
-        
         return binary
 
-    def _rate_binary(self, binary: np.ndarray) -> tuple:
-        """评估二值化质量: 返回 (binary, score)"""
-        h, w = binary.shape
-        total = h * w
-        white = np.sum(binary > 0)
-        ratio = white / max(total, 1)
-        if ratio < 0.03 or ratio > 0.70:
-            return (binary, 0.0)
-        score = 1.0 - abs(ratio - 0.30) / 0.5
-        return (binary, max(0, score))
-
     # ---------------------------------------------------------------
-    # 连通域字符提取 (CCA — Connected Component Analysis)
+    # 数字提取: 投影切分(主) + CCA聚类(后备)
     # ---------------------------------------------------------------
-    def _extract_chars_cca(self, binary: np.ndarray) -> list:
-        """基于连通域分析提取每个数字字符 - 改进版
+    def _extract_digits(self, binary: np.ndarray) -> list:
+        chars = self._digits_by_projection(binary)
+        if len(chars) >= 2:
+            return chars
+        chars = self._digits_by_cca(binary)
+        return chars
 
-        相比投影法的优势:
-          - 天然处理字符间有间隙/粘连的情况
-          - 不受倾斜影响
-          - 自动分离每个字符
-        """
+    def _digits_by_cca(self, binary: np.ndarray) -> list:
+        """连通域分析法提取数字 — 用x位置聚类合并断裂段"""
         h, w = binary.shape
-
-        # 取反（假设数字是白色前景）
+        # CCA 标记非零像素连通域; 使数字始终为亮色(非零)
         if np.mean(binary > 0) > 0.5:
-            fg = binary
+            fg = 255 - binary  # 背景为主时反转, 使数字变亮
         else:
-            fg = 255 - binary
+            fg = binary         # 数字已是亮色, 无需反转
 
-        # 连通域分析
-        num_labels, labels, stats, centroids = cv2.connectedComponentsWithStats(
+        num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(
             fg, connectivity=8)
 
-        chars = []
+        candidates = []
         img_area = h * w
-
-        for i in range(1, num_labels):  # 0 是背景
+        for i in range(1, num_labels):
             x, y, cw, ch, area = stats[i]
-            # 过滤噪声 - 放宽条件
             if area < max(img_area * 0.001, 15):
                 continue
             if cw < 2 or ch < 4:
                 continue
-            if cw > w * 0.7 or ch > h * 0.95:
-                continue  # 太大可能是整个数字行
-            # 宽高比: 放宽限制
-            if cw > ch * 2.0:
+            if cw > w * 0.85 or ch > h * 0.95:
                 continue
+            if area > img_area * 0.8:
+                continue
+            aspect = max(cw, 1) / max(ch, 1)
+            if aspect > 2.5:
+                continue
+            char_img = fg[y:y + ch, x:x + cw].copy()
+            candidates.append((x, y, cw, ch, char_img))
 
-            # 提取字符图像
-            char_img = fg[y:y + ch, x:x + cw]
-            chars.append((x, char_img))  # 用 x 坐标排序
+        return self._cluster_to_digits(candidates, w)
 
-        # 按 x 坐标从左到右排序
-        chars.sort(key=lambda c: c[0])
+    def _cluster_to_digits(self, candidates: list, img_w: int) -> list:
+        """对提取到的连通域按x位置聚类, 同一数字的碎片合并为一个数字"""
+        if not candidates:
+            return []
+        candidates.sort(key=lambda c: c[0])
 
-        # 合并同一数字分裂的连通域（比如数字 8 可能断成上下两半）
-        merged = []
-        i = 0
-        while i < len(chars):
-            x1, img1 = chars[i]
-            if i + 1 < len(chars):
-                x2, img2 = chars[i + 1]
-                h1, w1 = img1.shape
-                h2, w2 = img2.shape
-                # 如果垂直重叠度高且水平间距小 → 合并
-                overlap_y = min(h1, h2) / max(h1, h2) if max(h1, h2) > 0 else 0
-                gap = x2 - (x1 + w1)
-                if overlap_y > 0.4 and gap < max(w1, 1) * 0.8:
-                    # 合并
-                    nh = max(h1, h2)
-                    nw = max(x1 + w1, x2 + w2) - x1
-                    merged_img = np.zeros((nh, nw), dtype=np.uint8)
-                    merged_img[:h1, :w1] = img1
-                    merged_img[:h2, (x2 - x1):(x2 - x1 + w2)] = img2
-                    merged.append((x1, merged_img))
-                    i += 2
-                    continue
-            merged.append((x1, img1))
-            i += 1
+        max_gap = max(img_w * 0.03, 3)
 
-        # 返回图像，不带坐标
-        return [img for _, img in merged]
+        # 用x范围(最小x到最大x+宽度)做重叠判断, 处理同x不同y的碎片
+        clusters = []
+        cluster_bounds = []  # [(min_x, max_x), ...]
+        for c in candidates:
+            x, y, cw, ch, _ = c
+            cx1, cx2 = x, x + cw
+            best = -1
+            for i, (cmn, cmx) in enumerate(cluster_bounds):
+                if cx1 <= cmx + max_gap and cx2 >= cmn - max_gap:
+                    best = i
+                    break
+            if best >= 0:
+                clusters[best].append(c)
+                cluster_bounds[best] = (min(cmn, cx1), max(cmx, cx2))
+            else:
+                clusters.append([c])
+                cluster_bounds.append((cx1, cx2))
+
+        result = []
+        for cluster in clusters:
+            merged = self._merge_cluster(cluster)
+            if merged is not None:
+                d = self._recognize_digit(merged)
+                if d.value >= 0 or d.confidence > 0.3:
+                    result.append(d)
+        return result
+
+    def _merge_cluster(self, cluster: list) -> Optional[np.ndarray]:
+        """将同一数字的多个连通域碎片合并为一个图像"""
+        if not cluster:
+            return None
+        if len(cluster) == 1:
+            merged = cluster[0][4]
+        else:
+            min_x = min(c[0] for c in cluster)
+            max_x = max(c[0] + c[2] for c in cluster)
+            min_y = min(c[1] for c in cluster)
+            max_y = max(c[1] + c[3] for c in cluster)
+
+            h = max_y - min_y
+            w = max_x - min_x
+            if h < 5 or w < 3:
+                return None
+
+            result = np.zeros((h, w), dtype=np.uint8)
+            for x, y, cw, ch, img in cluster:
+                result[y - min_y:y - min_y + ch, x - min_x:x - min_x + cw] = img
+            merged = result
+
+        return merged
+
+    def _digits_by_projection(self, binary: np.ndarray) -> list:
+        """垂直投影切分数字 — 右边界对齐扩展 (保留段相对位置)"""
+        h, w = binary.shape
+        if np.mean(binary > 0) > 0.5:
+            fg = 255 - binary
+        else:
+            fg = binary
+
+        v_proj = np.sum(fg > 0, axis=0)
+        thresh = h * 0.06
+
+        in_digit = False
+        regions = []
+        start = 0
+        for x in range(w):
+            if v_proj[x] > thresh:
+                if not in_digit:
+                    start = x
+                    in_digit = True
+            else:
+                if in_digit:
+                    regions.append((start, x))
+                    in_digit = False
+        if in_digit:
+            regions.append((start, w - 1))
+
+        if len(regions) < 2:
+            return []
+
+        valid = []
+        for sx, ex in regions:
+            cw = ex - sx
+            if cw < 3:
+                continue
+            if cw > w * 0.6:
+                continue
+            valid.append((sx, ex))
+
+        if len(valid) < 2:
+            return []
+
+        # 估算数字完整宽度
+        widths = [e - s for s, e in valid]
+        max_w = max(widths)
+
+        # 方法1: 从宽区域取中位数 (>max*0.5 视为宽区域)
+        wide = [x for x in widths if x > max_w * 0.5]
+        region_w = int(median(wide)) if wide else 0
+
+        # 方法2: 从间距估算 (适用于全窄数字如 "111")
+        centers = [(s + e) // 2 for s, e in valid]
+        if len(valid) >= 2:
+            pitch = (centers[-1] - centers[0]) / (len(valid) - 1)
+            pitch_w = int(pitch * 0.85)
+        else:
+            pitch_w = 0
+
+        full_w = max(region_w, pitch_w, int(median(widths)) + 4)
+
+        # 垂直裁剪 (加少量余量)
+        h_proj = np.sum(fg > 0, axis=1)
+        ht = h * 0.05
+        top = 0
+        bottom = h
+        for y in range(h):
+            if h_proj[y] > ht:
+                top = y
+                break
+        for y in range(h - 1, -1, -1):
+            if h_proj[y] > ht:
+                bottom = y
+                break
+        if bottom - top < 5:
+            return []
+        margin_y = max(1, int(h * 0.02))
+        top = max(0, top - margin_y)
+        bottom = min(h, bottom + margin_y)
+
+        digits = []
+        for sx, ex in valid:
+            # 右对齐扩展: 以右边缘为基准向左扩至 full_w
+            left = max(0, ex - full_w)
+            dw = ex - left
+            if dw < 5:
+                continue
+            char_img = fg[top:bottom, left:ex]
+            d = self._recognize_digit(char_img)
+            digits.append(d)
+
+        return digits
 
     # ---------------------------------------------------------------
-    # 单字符 7 段码识别
+    # 识别单个数字: 模板匹配 (主) + 段码检测 (后备)
     # ---------------------------------------------------------------
-    def _decode_digit(self, char_img: np.ndarray) -> DigitResult:
-        """识别单个 7 段数字字符 - 改进版"""
+    def _recognize_digit(self, char_img: np.ndarray) -> DigitResult:
         h, w = char_img.shape
         if h < 5 or w < 3:
             return DigitResult(-1, (0,) * 7, 0.0, "")
 
-        # 统一缩放到标准高度 36px，保持宽高比
-        std_h = 36
-        std_w = max(8, int(w * std_h / max(h, 1)))
-        # 限制宽度避免畸形
-        std_w = min(std_w, 28)
-        try:
-            norm = cv2.resize(char_img, (std_w, std_h),
-                              interpolation=cv2.INTER_NEAREST)
-        except Exception:
-            return DigitResult(-1, (0,) * 7, 0.0, "")
+        # 方法1: 模板匹配 (归一化后与合成模板做NCC)
+        norm_padded = self._normalize_digit(char_img, _STD_W, _STD_H)
+        if norm_padded is not None:
+            tm_digit, tm_conf = self._template_match(norm_padded)
+            if tm_digit >= 0 and tm_conf >= self._tm_threshold():
+                return DigitResult(tm_digit, tuple([0]*7), tm_conf, "template")
 
-        ch, cw = norm.shape
-        threshold = self._calibrated_thresh or self.segment_threshold
+        # 方法2: 段码检测 (原尺寸图用相对坐标区域)
+        segments, seg_conf = self._detect_segments(char_img)
 
-        states = []
-        confs = []
-
-        for seg in SEGMENT_NAMES:
-            rx, ry, rw, rh = SEGMENT_DEFS[seg]
-            sx = max(0, int(cw * rx))
-            sy = max(0, int(ch * ry))
-            ex = min(cw, int(cw * (rx + rw)))
-            ey = min(ch, int(ch * (ry + rh)))
-
-            region = norm[sy:ey, sx:ex]
-            if region.size == 0:
-                states.append(0)
-                confs.append(0.5)
-                continue
-
-            white_ratio = np.sum(region > 0) / region.size
-            state = 1 if white_ratio > threshold else 0
-            states.append(state)
-
-            # 改进置信度计算
-            if state == 1:
-                conf = min(1.0, (white_ratio - threshold) / 0.25 + 0.5)
-            else:
-                conf = min(1.0, (threshold - white_ratio) / 0.25 + 0.5)
-            confs.append(conf)
-
-        segments = tuple(states)
-
-        # 精确匹配
         if segments in SEGMENT_MAP:
-            avg_conf = float(np.mean(confs))
-            return DigitResult(SEGMENT_MAP[segments], segments, avg_conf,
+            digit = SEGMENT_MAP[segments]
+            return DigitResult(digit, segments, seg_conf,
                                "".join(str(s) for s in segments))
 
-        # 模糊匹配 (汉明距离 ≤2)
         candidates = fuzzy_match(segments)
         if candidates:
             best_digit, best_dist = candidates[0]
-            penalty = 1.0 - best_dist * 0.20  # 降低惩罚
-            avg_conf = float(np.mean(confs)) * max(0.6, penalty)
-            return DigitResult(best_digit, segments, avg_conf,
+            penalty = 1.0 - best_dist * 0.20
+            return DigitResult(best_digit, segments,
+                               seg_conf * max(0.6, penalty),
                                "".join(str(s) for s in segments))
 
-        return DigitResult(-1, segments, 0.0,
+        return DigitResult(-1, segments, seg_conf * 0.5,
                            "".join(str(s) for s in segments))
+
+    def _tm_threshold(self):
+        """模板匹配的置信度阈值, 必要时可调低"""
+        return 0.6
+
+    def _detect_segments(self, char_img: np.ndarray) -> tuple:
+        """自适应阈值段码检测 — 按当前数字的7个区域比值自动确定 ON/OFF 分界
+
+        对每个数字:
+          1. 计算 7 个段区域的亮像素比值
+          2. 排序后找最大间隙, 确认是真实 ON/OFF 分界:
+             - 下聚类均值 < 0.30 (OFF 段足够暗)
+             - 上聚类均值 > 0.50 (ON 段足够亮)
+          3. 否则用原始预设阈值
+        """
+        h, w = char_img.shape
+
+        # 1. 计算 7 个区域的亮像素比值
+        ratios = []
+        for name in SEGMENT_NAMES:
+            rx, ry, rw, rh = SEGMENT_ZONES[name]
+            sx = max(0, int(w * rx))
+            sy = max(0, int(h * ry))
+            ex = min(w, int(w * (rx + rw)))
+            ey = min(h, int(h * (ry + rh)))
+            if sx >= ex or sy >= ey:
+                ratios.append(0.0)
+                continue
+            region = char_img[sy:ey, sx:ex]
+            if region.size == 0:
+                ratios.append(0.0)
+                continue
+            if np.max(region) > 128:
+                bright = np.sum(region > 30)
+            else:
+                bright = np.sum(region > 10)
+            ratios.append(bright / region.size)
+
+        # 2. 在排序后的比值中找最大间隙
+        sorted_r = sorted(ratios)
+        max_gap = 0.0
+        gap_idx = -1
+        for i in range(len(sorted_r) - 1):
+            gap = sorted_r[i + 1] - sorted_r[i]
+            if gap > max_gap:
+                max_gap = gap
+                gap_idx = i
+
+        # 3. 判断是否为真实 ON/OFF 分界
+        threshold = self._calibrated_thresh or self.segment_threshold
+        if gap_idx >= 0 and max_gap >= 0.25:
+            low_mean = np.mean(sorted_r[:gap_idx + 1])
+            high_mean = np.mean(sorted_r[gap_idx + 1:])
+            if low_mean < 0.30 and high_mean > 0.50:
+                threshold = (sorted_r[gap_idx] + sorted_r[gap_idx + 1]) / 2
+
+        # 4. 判定每个段
+        segments = []
+        confs = []
+        for ratio in ratios:
+            state = 1 if ratio > threshold else 0
+            segments.append(state)
+            dist = abs(ratio - threshold)
+            conf = min(1.0, dist / max(threshold, 1 - threshold, 0.01) * 2 + 0.3)
+            confs.append(max(0.1, min(1.0, conf)))
+
+        avg_conf = float(np.mean(confs)) if confs else 0.0
+        return tuple(segments), avg_conf
+
+    def _normalize_digit(self, char_img: np.ndarray, tgt_w: int,
+                         tgt_h: int) -> Optional[np.ndarray]:
+        """归一化数字到标准尺寸, 保持长宽比, 用黑边填充"""
+        h, w = char_img.shape
+        if h == 0 or w == 0:
+            return None
+
+        scale = min(tgt_h / max(h, 1), tgt_w / max(w, 1))
+        nw = max(1, int(w * scale))
+        nh = max(1, int(h * scale))
+
+        try:
+            resized = cv2.resize(char_img, (nw, nh),
+                                 interpolation=cv2.INTER_NEAREST)
+        except Exception:
+            return None
+
+        norm = np.zeros((tgt_h, tgt_w), dtype=np.uint8)
+        x_off = (tgt_w - nw) // 2
+        y_off = (tgt_h - nh) // 2
+        norm[y_off:y_off + nh, x_off:x_off + nw] = resized
+        return norm
+
+    def _template_match(self, norm: np.ndarray) -> tuple:
+        """模板匹配后备 — 用NCC匹配合成模板"""
+        best_digit = -1
+        best_score = 0.0
+
+        for digit, template in self._templates.items():
+            if norm.shape != template.shape:
+                continue
+            result = cv2.matchTemplate(norm, template, cv2.TM_CCOEFF_NORMED)
+            score = float(result[0, 0])
+            if score > best_score:
+                best_score = score
+                best_digit = digit
+
+        if best_score < 0.5:
+            return (-1, 0.0)
+        return (best_digit, best_score)
 
     # ---------------------------------------------------------------
     # 小数点检测
     # ---------------------------------------------------------------
     def _detect_decimal_point(self, gray: np.ndarray, binary: np.ndarray,
-                              char_images: list) -> int:
-        """在字符间隙或底部检测小数点"""
-        n = len(char_images)
-        if n < 2:
+                              n_digits: int) -> int:
+        if n_digits < 2:
             return 0
 
-        h = binary.shape
-        if isinstance(h, tuple):
-            h = h[0]
-        # 使用灰度图的底部区域
-        bottom = gray[int(h * 0.70):, :]
+        h_img = gray.shape[0]
+        bottom = gray[int(h_img * 0.65):, :]
         if bottom.size == 0:
             return 0
 
-        # 找小圆形连通域
         _, bottom_bin = cv2.threshold(bottom, 0, 255,
                                       cv2.THRESH_BINARY | cv2.THRESH_OTSU)
+        kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
+        bottom_bin = cv2.morphologyEx(bottom_bin, cv2.MORPH_OPEN, kernel)
+
         num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(
             bottom_bin, connectivity=8)
 
-        dot_x_positions = []
+        dot_x = []
         for i in range(1, num_labels):
             x, y, cw, ch, area = stats[i]
-            if 3 < area < 50 and 1 <= cw <= 8 and 1 <= ch <= 8:
-                # 小圆形 → 疑似小数点
-                dot_x_positions.append(x + cw // 2)
+            if 2 < area < 80 and 1 <= cw <= 12 and 1 <= ch <= 12:
+                ratio = cw / max(ch, 1)
+                if 0.5 <= ratio <= 2.0:
+                    dot_x.append(x + cw // 2)
 
-        if not dot_x_positions:
+        if not dot_x:
             return 0
 
-        # 用字符图像的中心位置判断小数点在哪个间隙
-        char_centers = []
-        for img in char_images:
-            char_centers.append(img.shape[1] // 2)
+        dig_w = bottom.shape[1] / max(n_digits, 1)
+        gaps = [0] * max(n_digits, 1)
+        for dx in dot_x:
+            idx = int(dx / dig_w)
+            if 0 <= idx < n_digits:
+                gaps[idx] += 1
 
-        # 累计各字符后的间隙中出现的点数
-        gaps = [0] * (n - 1)
-        for dx in dot_x_positions:
-            # 找到最近的字符间隙
-            for i in range(n - 1):
-                left_edge = char_centers[i]
-                right_edge = char_centers[i + 1]
-                if left_edge < dx < right_edge:
-                    gaps[i] += 1
-
-        # 取点数最多的间隙
         if max(gaps) > 0:
-            best_gap = gaps.index(max(gaps))
-            return n - 1 - best_gap
-
-        # 回退: 点在最右边数字之后
-        if dot_x_positions and dot_x_positions[-1] > char_centers[-1]:
-            return 1
+            best = gaps.index(max(gaps))
+            return n_digits - best
 
         return 0
 
@@ -404,7 +563,6 @@ class SevenSegmentDecoder:
 
         raw_text = "".join(chars)
 
-        # 尝试模糊匹配挽救 '?'
         valid = [c for c in chars if c != "?"]
         if len(valid) < 2:
             for i, d in enumerate(digits):
@@ -416,7 +574,6 @@ class SevenSegmentDecoder:
             if len(valid) < 2:
                 return DecodeResult(None, 0.0, digits, decimal_pos, raw_text)
 
-        # 组装
         value_str = "".join(c.replace("?", "0") for c in chars)
         if decimal_pos > 0 and decimal_pos < len(value_str):
             value_str = (value_str[:-decimal_pos] + "." +
@@ -429,7 +586,6 @@ class SevenSegmentDecoder:
 
         avg_conf = float(np.mean(confs)) if confs else 0.0
 
-        # 时序投票
         self._temporal_buf.append(current_value)
         if len(self._temporal_buf) >= 3:
             recent = list(self._temporal_buf)[-3:]
@@ -440,13 +596,13 @@ class SevenSegmentDecoder:
                 best_val, count = counter.most_common(1)[0]
                 if count >= 2:
                     return DecodeResult(best_val, avg_conf, digits,
-                                       decimal_pos, raw_text)
+                                        decimal_pos, raw_text)
 
         if avg_conf < 0.3 and len(self._temporal_buf) < 3:
             return DecodeResult(None, 0.0, digits, decimal_pos, raw_text)
 
         return DecodeResult(current_value, avg_conf, digits,
-                           decimal_pos, raw_text)
+                            decimal_pos, raw_text)
 
     # ---------------------------------------------------------------
     # 校准与重置
@@ -456,7 +612,7 @@ class SevenSegmentDecoder:
             return
         m = np.mean(gray_roi)
         self._calibrated_thresh = max(0.15, min(0.50,
-                                                0.40 - (m - 128) / 512))
+                                                 0.40 - (m - 128) / 512))
 
     def reset_temporal(self):
         self._temporal_buf.clear()

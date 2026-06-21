@@ -20,14 +20,16 @@ def check_privacy():
                 with winreg.OpenKey(winreg.HKEY_CURRENT_USER, path) as k:
                     v, _ = winreg.QueryValueEx(k, name)
                     results.append(f"  {path}\\{name} = {v}")
-            except: pass
+            except Exception:
+                pass
             try:
                 with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, path) as k:
                     v, _ = winreg.QueryValueEx(k, name)
                     results.append(f"  HKLM\\{path}\\{name} = {v}")
-            except: pass
+            except Exception:
+                pass
         return results
-    except:
+    except Exception:
         return ["  (无法读取注册表)"]
 
 def probe_silent():
